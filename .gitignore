@@ -14,5 +14,11 @@ android/keystore.properties
 keystore.properties*
 
 .netlify/
+node_modules/
+
+# API 키가 들어갈 수 있는 파일은 올리지 않는다
+.env
+.env.*
 .DS_Store
 Thumbs.db
+deno.lock

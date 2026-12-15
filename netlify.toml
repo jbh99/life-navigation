@@ -1,6 +1,11 @@
 [build]
   publish = "site"
 
+# 사진 인증 서버 기능. API 키는 Netlify 환경 변수 ANTHROPIC_API_KEY 에 둔다.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [[headers]]
   for = "/download/*.apk"
   [headers.values]

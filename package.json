@@ -1,0 +1,9 @@
+{
+  "name": "life-navigation",
+  "private": true,
+  "description": "라이프 내비게이션: 사진 인증 서버 기능이 쓰는 라이브러리 목록",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "zod": "^4.6.7"
+  }
+}

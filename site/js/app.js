@@ -67,6 +67,29 @@
 
     mNow: ['진행 중', 'In progress'], mLeft: ['남은 시간', 'Time left'],
     mDone: ['완료', 'Done'], mSkip: ['건너뛰기', 'Skip'],
+    mCam: ['사진으로 인증', 'Verify with a photo'],
+    camTitle: ['사진 인증', 'Photo check'],
+    camGuide: ['미션을 한 흔적이 보이게 찍어 주세요', 'Take a photo that shows you did it'],
+    camShoot: ['사진 찍기', 'Take photo'], camFlip: ['카메라 전환', 'Switch camera'],
+    camStarting: ['카메라를 켜고 있어요', 'Opening the camera'],
+    camNo: ['카메라를 열 수 없어요', 'Can’t open the camera'],
+    camNoWeb: ['브라우저에서 카메라 사용을 허용하거나, 찍어 둔 사진을 골라 주세요.', 'Allow camera access in your browser, or choose a photo you took.'],
+    camNoApp: ['휴대폰 설정에서 이 앱의 카메라 권한을 켜 주세요.', 'Turn on camera permission for this app in your phone settings.'],
+    camPick: ['사진 고르기', 'Choose a photo'],
+    camChecking: ['사진을 확인하고 있어요', 'Checking your photo'],
+    camWait: ['잠시만 기다려 주세요', 'One moment'],
+    camDone: ['확인했어요', 'Confirmed'],
+    camNot: ['미션과 다른 사진 같아요', 'This doesn’t look like the mission'],
+    camUnclear: ['사진으로는 알기 어려워요', 'Hard to tell from this photo'],
+    camFinish: ['완료하기', 'Complete'], camRetake: ['다시 찍기', 'Retake'], camRetry: ['다시 시도', 'Try again'],
+    camErrKey: ['사진 인증이 아직 켜져 있지 않아요', 'Photo check isn’t switched on yet'],
+    camErrNet: ['인터넷 연결을 확인해 주세요', 'Check your internet connection'],
+    camErrBusy: ['요청이 많아요. 잠시 후에 다시 해 주세요', 'Too many requests. Try again in a moment'],
+    camErr: ['지금은 확인할 수 없어요', 'Can’t check right now'],
+    camErrBody: ['사진 없이 완료를 눌러도 미션은 넘어가요.', 'You can still tap Done without a photo.'],
+    camPrivacy: ['사진은 AI 확인에만 보내고 앱에는 남기지 않아요', 'The photo is sent only for this check and isn’t kept in the app'],
+    tVerified: ['사진 인증 +{n} XP', 'Photo verified +{n} XP'],
+    arVerified: ['사진으로 인증한 미션 {n}개', 'Missions verified by photo: {n}'],
     mOver: ['시간이 다 됐어요. 끝냈으면 완료를 눌러주세요.', 'Time is up. Tap Done if you finished.'],
 
     lockTitle: ['시작 시간이 지났어요', 'You missed the start'],
@@ -107,13 +130,16 @@
 
   var REPO = 'https://github.com/jbh99/life-navigation';
   var APK = 'download/LifeNavigation.apk';
+  /* 사진 인증 서버. 앱 안에서는 화면 파일이 휴대폰에 들어 있어서 사이트 주소를 다 적어 준다. */
+  var VERIFY_URL = (/LifeNavApp/.test(navigator.userAgent) || location.protocol === 'file:' ? 'https://lifenavigation.netlify.app' : '') + '/api/verify';
+  var PHOTO_XP = 10;
 
   /* ───────── 상태 ───────── */
   var S = {
     lang: 'ko', sound: false, screen: 'drive', route: null,
     wait: 179, locked: false, stepping: false, booted: false,
     xp: 1240, xpMax: 1500, level: 7, done: 147, streak: 14,
-    ov: null, sheet: null
+    ov: null, sheet: null, cam: null, camFacing: 'environment'
   };
   try { var saved = localStorage.getItem('ln-lang'); if (saved === 'en' || saved === 'ko') S.lang = saved; } catch (e) {}
 
@@ -154,7 +180,7 @@
     }
     var done = opt.done || 0;
     ms.forEach(function (x, i) { x.state = i < done ? 'done' : i === done ? 'now' : 'locked'; });
-    return { id: id, def: def, missions: ms, earned: 0, wake: opt.wake || def.wake, cond: opt.cond || 'normal' };
+    return { id: id, def: def, missions: ms, earned: 0, verified: 0, wake: opt.wake || def.wake, cond: opt.cond || 'normal' };
   }
   function nowMission() { return S.route.missions.filter(function (x) { return x.state === 'now'; })[0] || null; }
   function passedCount() { return S.route.missions.filter(function (x) { return x.state === 'done' || x.state === 'skip'; }).length; }
@@ -380,7 +406,8 @@
       + '<p class="m-time"><span>' + t('mLeft') + '</span><b id="mT">' + clock(o.left) + '</b></p>'
       + '<div class="prog"><i id="mFill"></i></div></div>'
       + '<div class="foot"><button class="btn btn-main" data-act="complete">' + t('mDone') + '<span>+' + x.xp + ' XP</span></button>'
-      + '<button class="btn btn-sub" data-act="skipFromMission">' + t('mSkip') + '</button></div></div>';
+      + '<button class="btn btn-sub" data-act="camOpen">' + ic('camera', 20) + t('mCam') + '<span>+' + PHOTO_XP + ' XP</span></button>'
+      + '<button class="btn btn-text" data-act="skipFromMission">' + t('mSkip') + '</button></div></div>';
   }
 
   function ovArrive(o) {
@@ -390,6 +417,7 @@
       + '<p class="ar-goal">' + t(S.route.def.goal) + '</p>'
       + '<p class="ar-body">' + t('arBody') + '</p>'
       + '<dl class="facts"><div><dt>' + t('arMissions') + '</dt><dd>' + o.count + '</dd></div><div><dt>' + t('arXp') + '</dt><dd>+' + num(o.xp) + '</dd></div><div><dt>' + t('arRank') + '</dt><dd>' + t('rankPos', { n: myRank() }) + '</dd></div></dl>'
+      + (S.route.verified ? '<p class="ar-photo">' + ic('camera', 18) + t('arVerified', { n: S.route.verified }) + '</p>' : '')
       + '<p class="note">' + t('arBonus') + '</p></div>'
       + '<div class="foot"><button class="btn btn-main" data-act="arriveRank">' + t('arRankBtn') + '</button>'
       + '<button class="btn btn-sub" data-act="arriveNext">' + t('arNextBtn') + '</button></div></div>';
@@ -448,7 +476,7 @@
     var list = document.querySelectorAll('[data-t]');
     for (var i = 0; i < list.length; i++) list[i].textContent = t(list[i].getAttribute('data-t'));
   }
-  function renderAll() { render(); renderOv(); renderSheet(); renderIntro(); }
+  function renderAll() { render(); renderOv(); renderSheet(); renderCam(); renderIntro(); }
 
   /* ───────── 알림, 카운트다운, 잠금 ───────── */
   var toastT = 0;
@@ -525,15 +553,141 @@
       if (S.ov.left > 0) { S.ov.left--; paintMission(); if (S.ov.left === 0) beep(990, .3); }
     }, 1000);
   }
+  /* ───────── 사진 인증 ─────────
+     미션 화면에서 사진을 찍으면 서버(netlify/functions/verify.mjs)가 Claude에게 물어보고 결과를 돌려준다.
+     S.cam.phase: starting(카메라 켜는 중) → live(찍기 전) → checking(확인 중) → result 또는 error, 카메라가 없으면 nocam */
+  var camStream = null, camReq = null;
+  function camStop() {
+    if (camStream) { camStream.getTracks().forEach(function (tr) { tr.stop(); }); camStream = null; }
+  }
+  function camStart() {
+    camStop();
+    S.cam.phase = 'starting'; S.cam.shot = ''; renderCam();
+    var md = navigator.mediaDevices;
+    if (!md || !md.getUserMedia) { S.cam.phase = 'nocam'; renderCam(); return; }
+    md.getUserMedia({ audio: false, video: { facingMode: { ideal: S.camFacing }, width: { ideal: 1280 }, height: { ideal: 960 } } }).then(function (stream) {
+      if (!S.cam || S.cam.phase !== 'starting') { stream.getTracks().forEach(function (tr) { tr.stop(); }); return; }
+      camStream = stream; S.cam.phase = 'live'; renderCam();
+    }).catch(function () {
+      if (S.cam && S.cam.phase === 'starting') { S.cam.phase = 'nocam'; renderCam(); }
+    });
+  }
+  function camClose() {
+    camStop();
+    if (camReq) { camReq.abort(); camReq = null; }
+    S.cam = null; renderCam();
+  }
+  /* 긴 쪽을 1024픽셀로 줄인 JPEG로 바꾼다. 서버가 받는 크기 안에 들어오고 판독에도 충분하다. */
+  function shrink(src, w, h) {
+    var k = Math.min(1, 1024 / Math.max(w, h));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.8);
+  }
+  function camShoot() {
+    var v = $('#camV');
+    if (!S.cam || S.cam.phase !== 'live' || !v || !v.videoWidth) return;
+    var shot = shrink(v, v.videoWidth, v.videoHeight);
+    camStop(); beep(1200, .06);
+    camSend(shot);
+  }
+  function camFile(file) {
+    if (!S.cam || !file) return;
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () { var shot = shrink(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(url); if (S.cam) camSend(shot); };
+    img.onerror = function () { URL.revokeObjectURL(url); if (S.cam) { S.cam.phase = 'error'; S.cam.err = 'camErr'; renderCam(); } };
+    img.src = url;
+  }
+  function camSend(shot) {
+    var x = S.cam.m;
+    S.cam.phase = 'checking'; S.cam.shot = shot; renderCam();
+    var ctl = window.AbortController ? new AbortController() : null;
+    camReq = ctl;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 50000);
+    var fail = function (key) { if (!S.cam || camReq !== ctl) return; camReq = null; S.cam.phase = 'error'; S.cam.err = key; renderCam(); };
+    fetch(VERIFY_URL, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,
+      body: JSON.stringify({ image: shot.slice(shot.indexOf(',') + 1), mission: x.name[S.lang] || x.name.ko, hint: x.hint[S.lang] || x.hint.ko, lang: S.lang })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) { return { status: res.status, data: data }; });
+    }).then(function (r) {
+      clearTimeout(timer);
+      if (!S.cam || camReq !== ctl) return;
+      var v = r.data.verdict;
+      if (r.status === 200 && (v === 'done' || v === 'not_done' || v === 'unclear')) {
+        camReq = null; S.cam.phase = 'result'; S.cam.verdict = v; S.cam.reason = String(r.data.reason || ''); renderCam();
+        if (v === 'done') { beep(880, .1); setTimeout(function () { beep(1320, .18); }, 110); }
+      } else if (r.status === 429) fail('camErrBusy');
+      else if (r.data.error === 'no_key' || r.data.error === 'bad_key' || r.data.error === 'billing') fail('camErrKey');
+      else if (r.data.error === 'network') fail('camErrNet');
+      else fail('camErr');
+    }).catch(function () {
+      clearTimeout(timer);
+      fail(navigator.onLine === false ? 'camErrNet' : 'camErr');
+    });
+  }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function renderCam() {
+    var el = $('#cam'), c = S.cam;
+    if (!c) { el.hidden = true; el.innerHTML = ''; return; }
+    var head = '<header class="cam-head"><span class="ibtn-gap"></span><strong>' + t('camTitle') + '</strong>'
+      + '<button class="ibtn" data-act="camClose" aria-label="' + t('close') + '">' + ic('close', 20) + '</button></header>';
+    var body, foot;
+    if (c.phase === 'starting' || c.phase === 'live') {
+      body = '<div class="cam-view"><video id="camV" autoplay playsinline muted' + (S.camFacing === 'user' ? ' class="is-mirror"' : '') + '></video>'
+        + '<p class="cam-mission">' + ic(c.m.icon, 18) + '<span>' + t(c.m.name) + '</span></p>'
+        + (c.phase === 'starting' ? '<p class="cam-state">' + t('camStarting') + '</p>' : '') + '</div>';
+      foot = '<p class="cam-guide">' + t('camGuide') + '</p><div class="cam-bar"><span class="ibtn-gap"></span>'
+        + '<button class="shutter" data-act="camShoot" aria-label="' + t('camShoot') + '"' + (c.phase === 'live' ? '' : ' disabled') + '></button>'
+        + '<button class="ibtn" data-act="camFlip" aria-label="' + t('camFlip') + '">' + ic('flip', 22) + '</button></div>'
+        + '<p class="cam-note">' + t('camPrivacy') + '</p>';
+    } else if (c.phase === 'nocam') {
+      body = '<div class="cam-msg"><span class="cam-ic">' + ic('camera', 30) + '</span><h2>' + t('camNo') + '</h2><p>' + t(inApp ? 'camNoApp' : 'camNoWeb') + '</p></div>';
+      foot = (inApp ? '' : '<label class="btn btn-main">' + t('camPick') + '<input id="camFile" type="file" accept="image/*" capture="environment" hidden></label>')
+        + '<button class="btn btn-dark" data-act="camClose">' + t('close') + '</button>';
+    } else {
+      var shot = '<div class="cam-view"><img src="' + c.shot + '" alt="">';
+      if (c.phase === 'checking') {
+        body = shot + '<p class="cam-state">' + t('camChecking') + '</p><i class="cam-scan"></i></div>';
+        foot = '<p class="cam-guide">' + t('camWait') + '</p>';
+      } else if (c.phase === 'result') {
+        var ok = c.verdict === 'done';
+        body = shot + '</div>';
+        foot = '<div class="cam-result' + (ok ? ' is-ok' : '') + '"><span class="cam-ic">' + ic(ok ? 'check' : 'info', 26) + '</span>'
+          + '<div><h2>' + t(ok ? 'camDone' : c.verdict === 'not_done' ? 'camNot' : 'camUnclear') + '</h2>' + (c.reason ? '<p>' + esc(c.reason) + '</p>' : '') + '</div></div>'
+          + (ok ? '<button class="btn btn-main" data-act="camFinish">' + t('camFinish') + '<span>+' + (c.m.xp + PHOTO_XP) + ' XP</span></button>'
+                : '<button class="btn btn-main" data-act="camRetake">' + t('camRetake') + '</button><button class="btn btn-dark" data-act="camClose">' + t('close') + '</button>');
+      } else {
+        body = shot + '</div>';
+        foot = '<div class="cam-result"><span class="cam-ic">' + ic('alert', 26) + '</span><div><h2>' + t(c.err || 'camErr') + '</h2><p>' + t('camErrBody') + '</p></div></div>'
+          + (c.shot ? '<button class="btn btn-main" data-act="camRetry">' + t('camRetry') + '</button>' : '')
+          + '<button class="btn btn-dark" data-act="camClose">' + t('close') + '</button>';
+      }
+    }
+    el.innerHTML = head + body + '<div class="cam-foot">' + foot + '</div>';
+    el.hidden = false;
+    var v = $('#camV');
+    if (v && camStream) { v.srcObject = camStream; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  }
+  document.addEventListener('change', function (e) {
+    if (e.target && e.target.id === 'camFile' && e.target.files && e.target.files[0]) camFile(e.target.files[0]);
+  });
+  /* 화면이 꺼지거나 다른 앱으로 넘어가면 카메라를 끄고, 돌아오면 다시 켠다. */
+  document.addEventListener('visibilitychange', function () {
+    if (!S.cam || (S.cam.phase !== 'live' && S.cam.phase !== 'starting')) return;
+    if (document.hidden) camStop(); else camStart();
+  });
   function gainXp(n) {
     S.xp += n; S.route.earned += n; meRow().score += n;
     while (S.xp >= S.xpMax) { S.xp -= S.xpMax; S.level++; meRow().lv = S.level; toast(t('tLevel', { n: S.level })); }
   }
-  function pass(state) {
+  function pass(state, photo) {
     var x = nowMission(); if (!x) return;
     clearInterval(missionT);
     x.state = state;
-    if (state === 'done') { gainXp(x.xp); S.done++; toast(t('tDone', { n: x.xp })); }
+    if (state === 'done' && photo) { x.verified = true; S.route.verified++; gainXp(x.xp + PHOTO_XP); S.done++; toast(t('tVerified', { n: x.xp + PHOTO_XP })); }
+    else if (state === 'done') { gainXp(x.xp); S.done++; toast(t('tDone', { n: x.xp })); }
     else toast(t('tSkipped'));
     S.ov = null; renderOv(); clearAlarm();
     S.stepping = true; S.screen = 'drive'; render();
@@ -616,12 +770,20 @@
     obFinish: function () { var o = S.ov; startRoute(o.pick, { wake: o.wake, cond: o.cond }); },
     closeOv: function () {
       if (S.ov && S.ov.type === 'mission') clearInterval(missionT);
+      if (S.cam) camClose();
       S.ov = null; S.booted = true; renderOv();
     },
     startMission: function () { openMission(); },
     complete: function () { pass('done'); },
     skip: function () { if (!S.stepping) pass('skip'); },
     skipFromMission: function () { pass('skip'); },
+    camOpen: function () { var x = nowMission(); if (!x || !S.ov || S.ov.type !== 'mission') return; S.cam = { m: x, phase: 'starting', shot: '' }; camStart(); },
+    camClose: function () { camClose(); },
+    camShoot: function () { camShoot(); },
+    camFlip: function () { if (!S.cam || S.cam.phase === 'checking') return; S.camFacing = S.camFacing === 'user' ? 'environment' : 'user'; camStart(); },
+    camRetake: function () { if (S.cam) camStart(); },
+    camRetry: function () { if (S.cam && S.cam.shot) camSend(S.cam.shot); },
+    camFinish: function () { if (!S.cam || S.cam.verdict !== 'done') return; camClose(); pass('done', true); },
     arriveRank: function () { S.ov = null; renderOv(); S.screen = 'rank'; render(); },
     arriveNext: function () { S.ov = null; renderOv(); S.screen = 'routines'; render(); },
     sheet: function (a) { S.sheet = a; renderSheet(); },
@@ -654,6 +816,7 @@
   /* 뒤로 가기 (Esc 키, 안드로이드 뒤로 버튼) */
   function back() {
     if (S.locked) return true;
+    if (S.cam) { camClose(); return true; }
     if (S.sheet) { ACT.closeSheet(); return true; }
     if (S.ov) {
       if (S.ov.type === 'onboard') ACT.obBack();

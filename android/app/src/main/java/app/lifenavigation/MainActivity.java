@@ -1,9 +1,11 @@
 package app.lifenavigation;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
 import android.net.Uri;
@@ -13,6 +15,8 @@ import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
+import android.webkit.PermissionRequest;
+import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -38,6 +42,9 @@ public class MainActivity extends Activity {
     private int insetTop;
     private int insetBottom;
     private boolean pageReady;
+    private PermissionRequest pendingCamera;
+
+    private static final int REQ_CAMERA = 7;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -100,6 +107,21 @@ public class MainActivity extends Activity {
             }
         });
 
+        // 사진 인증: 앱 안의 화면이 카메라를 쓰겠다고 하면, 휴대폰의 카메라 권한을 먼저 확인하고 허용한다.
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                runOnUiThread(() -> answerCameraRequest(request));
+            }
+
+            @Override
+            public void onPermissionRequestCanceled(PermissionRequest request) {
+                if (pendingCamera == request) {
+                    pendingCamera = null;
+                }
+            }
+        });
+
         web.setOnApplyWindowInsetsListener((v, insets) -> {
             if (Build.VERSION.SDK_INT >= 30) {
                 Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
@@ -118,6 +140,45 @@ public class MainActivity extends Activity {
             web.loadUrl(START);
         } else {
             web.restoreState(state);
+        }
+    }
+
+    /** 앱 안에 들어 있는 화면이 카메라(영상만)를 요청할 때만 허용한다. 다른 주소나 마이크 요청은 거절한다. */
+    private void answerCameraRequest(PermissionRequest request) {
+        boolean ours = HOST.equals(request.getOrigin().getHost());
+        boolean wantsCamera = false;
+        for (String r : request.getResources()) {
+            if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) {
+                wantsCamera = true;
+            }
+        }
+        if (!ours || !wantsCamera) {
+            request.deny();
+            return;
+        }
+        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+            return;
+        }
+        if (pendingCamera != null) {
+            pendingCamera.deny();
+        }
+        pendingCamera = request;
+        requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_CAMERA);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != REQ_CAMERA || pendingCamera == null) {
+            return;
+        }
+        PermissionRequest request = pendingCamera;
+        pendingCamera = null;
+        if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+            request.grant(new String[]{PermissionRequest.RESOURCE_VIDEO_CAPTURE});
+        } else {
+            request.deny();
         }
     }
 
