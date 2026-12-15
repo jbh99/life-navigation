@@ -3,46 +3,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Life Navigation — 지금 할 일 앞까지 데려다주는 인생 내비게이션</title>
-<meta name="description" content="되고 싶은 모습을 목적지로 정하면 오늘 할 일을 내비게이션처럼 하나씩 안내하는 앱 시안입니다.">
-<meta name="theme-color" content="#00693E">
-<meta property="og:title" content="Life Navigation">
-<meta property="og:description" content="목적지를 정하면 오늘 할 일을 길 안내처럼 하나씩 알려 줍니다.">
+<title>라이프 내비게이션</title>
+<meta name="description" content="따라 하고 싶은 사람이나 목표를 고르면 하루 일정을 길 안내처럼 알려주는 루틴 앱.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="라이프 내비게이션">
+<meta property="og:description" content="오늘 할 일을 길 안내처럼 알려드려요.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://lifenavigation.netlify.app/icons/og.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preload" href="fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/gothic-a1-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/app.css">
+<link rel="preload" href="fonts/pretendard-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css?v=2">
 </head>
 <body>
 <div class="stage">
 
   <aside class="intro">
-    <p class="intro-mark" aria-hidden="true"><span>LIFE</span><span>NAVIGATION</span></p>
-    <h1 data-t="inTitle">계획을 세워 주는 앱이 아닙니다. 지금 할 일 앞까지 데려다줍니다.</h1>
-    <p class="intro-body" data-t="inBody">되고 싶은 모습을 목적지로 정하면, 오늘 할 일을 내비게이션처럼 하나씩 안내합니다. 시작 시간이 다가오면 경고하고, 놓치면 화면을 잠급니다.</p>
+    <p class="intro-brand"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2F6BFF"/><path d="M16 6.5l7.2 18-7.2-4.1-7.2 4.1z" fill="#fff"/></svg>Life Navigation</p>
+    <h1 data-t="inTitle">오늘 할 일을 길 안내처럼</h1>
+    <p class="intro-body" data-t="inBody">따라 하고 싶은 사람이나 목표를 고르면 하루 일정이 경로로 만들어져요. 시작 시간이 되면 알려주고, 놓치면 화면이 10초 동안 잠겨요.</p>
 
-    <h2 data-t="inHow">써 보는 순서</h2>
+    <h2 data-t="inHow">사용 방법</h2>
     <ol class="intro-steps">
-      <li data-t="inS1">오른쪽 화면에서 ‘목적지 정하기’를 누릅니다.</li>
-      <li data-t="inS2">루틴을 고르고 ‘미션 시작’으로 하나씩 끝냅니다.</li>
-      <li data-t="inS3">오른쪽 위 시연 도구에서 임박 경고와 도착 화면을 바로 볼 수 있습니다.</li>
+      <li data-t="inS1">시작하기를 누르고 루틴을 골라요.</li>
+      <li data-t="inS2">시간이 되면 시작을 눌러 미션을 끝내요.</li>
+      <li data-t="inS3">지도 오른쪽 맨 아래 버튼으로 알림과 도착 화면을 바로 볼 수 있어요.</li>
     </ol>
 
-    <ul class="intro-links">
-      <li><a class="intro-link intro-link-main" href="download/LifeNavigation.apk" download>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 20h14"/></svg>
-        <span><b data-t="getApk">안드로이드 앱 내려받기</b><i data-t="inApkSub">APK 파일, 1.4MB</i></span></a></li>
-      <li><a class="intro-link" href="https://github.com/jbh99/life-navigation" target="_blank" rel="noopener">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="8" r="2"/><path d="M7 8v8M17 10c0 4-10 2-10 6"/></svg>
-        <span><b data-t="source">GitHub에서 소스 보기</b><i>jbh99/life-navigation</i></span></a></li>
-    </ul>
+    <div class="intro-links">
+      <a class="intro-link intro-link-main" href="download/LifeNavigation.apk" download><span data-t="getApk">안드로이드 앱 받기</span><i data-t="inApkSub">APK, 1.5MB</i></a>
+      <a class="intro-link" href="https://github.com/jbh99/life-navigation" target="_blank" rel="noopener">GitHub</a>
+    </div>
 
-    <p class="intro-note" data-t="inPhone">휴대폰에서 이 주소를 열면 화면 전체로 실행됩니다.</p>
-    <p class="intro-foot" data-t="inFoot">2조 프로토타입. 인물 일정은 공개 자료를 바탕으로 다시 짠 예시입니다.</p>
+    <p class="intro-note"><span data-t="inPhone">휴대폰으로 접속하면 전체 화면으로 열려요.</span><br><span data-t="inFoot">2조 프로토타입이에요. 인물 일정은 공개 자료를 참고해서 만든 예시예요.</span></p>
   </aside>
 
   <div class="phone">
@@ -60,8 +54,10 @@
 
 </div>
 <noscript><p style="padding:24px">이 화면은 자바스크립트를 켜야 볼 수 있습니다.</p></noscript>
-<script src="js/icons.js"></script>
-<script src="js/data.js"></script>
-<script src="js/app.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="js/icons.js?v=2"></script>
+<script src="js/data.js?v=2"></script>
+<script src="js/scene.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

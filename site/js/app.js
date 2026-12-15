@@ -4,105 +4,105 @@
 
   /* ───────── 문구 ───────── */
   var UI = {
+    appName: ['라이프 내비', 'Life Navi'],
     dest: ['목적지', 'Destination'],
-    startWithin: ['안에 시작', 'left to start'],
-    startMission: ['미션 시작', 'Start mission'],
+    startPre: ['', 'Starts in '], startPost: [' 뒤 시작', ''],
+    startMission: ['시작', 'Start'],
     skip: ['건너뛰기', 'Skip'],
-    nextUp: ['다음 미션', 'Next mission'],
-    pickNext: ['다음 루틴 고르기', 'Pick the next routine'],
-    arrivedTitle: ['오늘 목적지에 도착했습니다', "You reached today's destination"],
-    arrivedSub: ['미션을 모두 지났습니다', 'Every mission is behind you'],
-    tabDrive: ['주행', 'Drive'], tabRoutines: ['루틴', 'Routines'], tabRank: ['랭킹', 'Ranking'], tabMe: ['내 정보', 'Me'],
-    arrive: ['도착', 'Arrive'], start: ['출발', 'Start'],
-    langTo: ['EN', '한국어'], langLabel: ['Switch to English', '한국어로 바꾸기'],
+    nextUp: ['다음 미션', 'Up next'], then: ['그다음', 'Then'],
+    pickNext: ['다른 루틴 고르기', 'Pick another routine'],
+    arrivedTitle: ['오늘 일정 끝', 'Done for today'],
+    arrivedSub: ['수고했어요', 'Nice work'],
+    etaLabel: ['도착', 'arrival'], leftN: ['미션 {n}개 남음', '{n} to go'], leftNone: ['남은 미션 없음', 'Nothing left'],
+    tabDrive: ['홈', 'Home'], tabRoutines: ['루틴', 'Routines'], tabRank: ['랭킹', 'Ranking'], tabMe: ['내 정보', 'Me'],
+    arrive: ['도착', 'Arrive'],
+    langTo: ['EN', '한'], langLabel: ['Switch to English', '한국어로 바꾸기'],
     soundOn: ['소리 끄기', 'Turn sound off'], soundOff: ['소리 켜기', 'Turn sound on'],
-    demo: ['시연 도구', 'Demo tools'],
-    skipped: ['건너뜀', 'Skipped'],
+    demo: ['바로 보기', 'Quick preview'],
+    skipped: ['건너뜀', 'Skipped'], doneTag: ['완료', 'Done'],
 
-    routinesTitle: ['루틴 고르기', 'Choose a routine'],
-    routinesLede: ['닮고 싶은 사람의 하루나, 이루고 싶은 목표에 맞춘 하루를 고르세요.', 'Pick the day of someone you admire, or a day built around a goal.'],
-    byPerson: ['사람', 'People'], byTheme: ['목표', 'Goals'],
-    dayPlan: ['하루 일정', 'The day'],
-    startThis: ['이 루틴으로 출발', 'Start with this routine'],
-    personNote: ['공개된 인터뷰와 글에 나온 습관을 바탕으로 다시 짠 예시 일정입니다. 실제 하루와 다를 수 있습니다.', 'An example schedule rebuilt from habits described in public interviews and writing. The real day may differ.'],
+    routinesTitle: ['루틴', 'Routines'],
+    routinesLede: ['따라 해보고 싶은 하루를 골라보세요.', 'Pick a day you want to try.'],
+    byPerson: ['인물', 'People'], byTheme: ['목표', 'Goals'],
+    dayPlan: ['하루 일정', 'Schedule'],
+    startThis: ['이 루틴으로 시작', 'Start this routine'],
+    personNote: ['인터뷰와 기사에 나온 습관을 참고해서 만든 일정이에요. 실제 하루와는 다를 수 있어요.', 'Put together from habits mentioned in interviews and articles. The real day may differ.'],
     photo: ['사진', 'Photo'],
-    fDays: ['예상 기간', 'Expected time'], fCount: ['하루 미션', 'Missions a day'], fXp: ['하루 XP', 'XP a day'],
+    fDays: ['기간', 'Length'], fCount: ['하루 미션', 'Per day'], fXp: ['하루 XP', 'XP a day'],
     days: ['{n}일', '{n} days'], countN: ['{n}개', '{n}'],
 
-    rankTitle: ['골드 리그', 'Gold league'],
-    rankLede: ['미션을 끝낼 때마다 점수가 오릅니다. 같은 리그 여덟 명의 이번 주 순위입니다.', 'Every finished mission adds points. This is the weekly table for the eight people in your league.'],
+    rankTitle: ['랭킹', 'Ranking'],
+    rankLede: ['골드 리그 이번 주 순위', 'Gold league, this week'],
     rankPos: ['{n}위', 'No. {n}'], rankOf: ['8명 중', 'of 8'],
-    rankGap: ['{n}점을 더 얻으면 한 계단 올라갑니다', '{n} more points moves you up one place'],
-    rankTop: ['오늘 루트를 끝까지 달려 1위에 올랐습니다', "You finished today's route and took first place"],
+    rankGap: ['{n}점 더 모으면 한 칸 올라가요', '{n} more points to move up'],
+    rankTop: ['오늘 완주해서 1위가 됐어요', 'You finished today and took first'],
     streakN: ['{n}일 연속', '{n}-day streak'], me: ['나', 'You'],
 
-    meTitle: ['내 정보', 'Me'], doer: ['실행하는 사람', 'Someone who does'],
-    stStreak: ['연속 실행일', 'Day streak'], stDone: ['끝낸 미션', 'Missions done'], stArrive: ['목적지 도착률', 'Arrival rate'], stRank: ['리그 순위', 'League place'],
-    badges: ['배지', 'Badges'], badgesN: ['{a}개 받음, 전체 {b}개', '{a} of {b} earned'],
-    more: ['더 보기', 'More'],
-    replay: ['처음 안내 다시 보기', 'Replay the introduction'],
+    meTitle: ['내 정보', 'Me'],
+    stStreak: ['연속 달성', 'Streak'], stDone: ['완료한 미션', 'Missions done'], stArrive: ['완주율', 'Finish rate'], stRank: ['리그 순위', 'League place'],
+    dayUnit: ['일', ' d'], cntUnit: ['개', ''],
+    badges: ['배지', 'Badges'],
+    more: ['설정', 'Settings'],
+    replay: ['목적지 다시 정하기', 'Set a new destination'],
     credits: ['사진 출처', 'Photo credits'],
-    getApk: ['안드로이드 앱 내려받기', 'Download the Android app'],
-    source: ['GitHub에서 소스 보기', 'View source on GitHub'],
+    getApk: ['안드로이드 앱 받기', 'Get the Android app'],
+    source: ['GitHub', 'GitHub'],
 
-    obTitle: ['목적지 설정', 'Set a destination'],
-    obQ1: ['어떤 하루를 살고 싶나요', 'What kind of day do you want'],
-    obQ2: ['루틴을 고르세요', 'Choose a routine'],
-    obQ3: ['몇 시에 일어나나요', 'When do you wake up'],
-    obQ3b: ['오늘 컨디션은 어떤가요', 'How do you feel today'],
-    obQ4: ['이 목적지로 안내할까요', 'Navigate to this destination?'],
-    wakeHelp: ['이 시각에 맞춰 오늘 미션 시각을 다시 계산합니다.', "Today's mission times are recalculated from this time."],
-    condLow: ['좋지 않음', 'Low'], condLowD: ['꼭 필요한 미션만 남깁니다', 'Keeps only the essential missions'],
-    condMid: ['보통', 'Normal'], condMidD: ['기본 루트로 갑니다', 'Takes the standard route'],
-    condHigh: ['아주 좋음', 'Great'], condHighD: ['마지막에 돌아보기 미션을 더합니다', 'Adds a review mission at the end'],
-    next: ['다음', 'Next'], beginNav: ['안내 시작', 'Start navigation'], close: ['닫기', 'Close'], back: ['뒤로', 'Back'],
-    sumRoutine: ['루틴', 'Routine'], sumWake: ['기상', 'Wake'], sumCount: ['오늘 미션', "Today's missions"], sumEta: ['도착 예정', 'Expected arrival'],
+    obTitle: ['목적지 설정', 'New destination'],
+    obQ1: ['어떤 루틴을 찾으세요?', 'What are you looking for?'],
+    obQ2: ['하나 골라주세요', 'Pick one'],
+    obQ3: ['보통 몇 시에 일어나세요?', 'When do you usually wake up?'],
+    obQ3b: ['오늘 컨디션은 어때요?', 'How are you feeling today?'],
+    obQ4: ['이대로 시작할까요?', 'Ready to go?'],
+    wakeHelp: ['일어나는 시간에 맞춰 일정을 옮겨드려요.', 'The schedule shifts to match your wake-up time.'],
+    condLow: ['별로예요', 'Not great'], condLowD: ['꼭 필요한 미션만 남겨요', 'Only the essentials'],
+    condMid: ['보통이에요', 'Okay'], condMidD: ['원래 일정대로 가요', 'The usual schedule'],
+    condHigh: ['좋아요', 'Good'], condHighD: ['하루 돌아보기를 하나 더해요', 'Adds a short review at the end'],
+    next: ['다음', 'Next'], beginNav: ['안내 시작', 'Start'], close: ['닫기', 'Close'], back: ['뒤로', 'Back'],
+    sumRoutine: ['루틴', 'Routine'], sumWake: ['기상', 'Wake-up'], sumCount: ['오늘 미션', 'Today'], sumEta: ['목표일', 'Target date'],
     etaDate: ['{d} ({n}일 뒤)', '{d} (in {n} days)'],
 
-    splashLine: ['목적지를 정하면 오늘 할 일을 길 안내처럼 하나씩 알려 줍니다.', 'Set a destination and today is guided one task at a time, like turn-by-turn directions.'],
-    splashStart: ['목적지 정하기', 'Set a destination'], splashLook: ['바로 둘러보기', 'Look around first'],
-    splashDist: ['목적지까지', 'To destination'],
+    splashLine: ['오늘 할 일을\n길 안내처럼 알려드려요', 'Turn-by-turn directions\nfor your day'],
+    splashStart: ['시작하기', 'Get started'], splashLook: ['먼저 둘러볼게요', 'Just looking'],
 
     mNow: ['진행 중', 'In progress'], mLeft: ['남은 시간', 'Time left'],
     mDone: ['완료', 'Done'], mSkip: ['건너뛰기', 'Skip'],
-    mOver: ['시간이 다 됐습니다. 마쳤다면 완료를 누르세요.', 'Time is up. Tap Done if you finished.'],
+    mOver: ['시간이 다 됐어요. 끝냈으면 완료를 눌러주세요.', 'Time is up. Tap Done if you finished.'],
 
-    lockTitle: ['시작 시간을 놓쳤습니다', 'You missed the start time'],
-    lockBody: ['{n}초 동안 화면이 잠깁니다. 잠금이 풀리면 바로 시작하세요.', 'The screen is locked for {n} seconds. Start as soon as it unlocks.'],
-    tMissed: ['미션을 놓쳤습니다. 연속 기록이 끊길 수 있습니다.', 'Mission missed. Your streak is at risk.'],
-    tSoon: ['시작 10초 전입니다', 'Ten seconds to start'],
-    tDone: ['완료 +{n} XP', 'Done +{n} XP'],
-    tSkipped: ['건너뛰었습니다', 'Skipped'],
-    tStarted: ['{n} 루틴으로 출발합니다', 'Starting the {n} routine'],
-    tReady: ['오늘의 루트를 만들었습니다', "Today's route is ready"],
-    tLevel: ['레벨 {n}이 되었습니다', 'You reached level {n}'],
-    tSoundOn: ['소리를 켰습니다', 'Sound on'], tSoundOff: ['소리를 껐습니다', 'Sound off'],
+    lockTitle: ['시작 시간이 지났어요', 'You missed the start'],
+    lockBody: ['{n}초 뒤에 다시 시작할 수 있어요', 'You can start again in {n} seconds'],
+    tMissed: ['미션을 놓쳤어요', 'Mission missed'],
+    tSoon: ['10초 뒤 시작이에요', 'Starting in 10 seconds'],
+    tDone: ['+{n} XP', '+{n} XP'],
+    tSkipped: ['건너뛰었어요', 'Skipped'],
+    tStarted: ['{n} 안내를 시작할게요', 'Starting {n}'],
+    tLevel: ['레벨 {n} 달성', 'Level {n}'],
+    tSoundOn: ['소리 켬', 'Sound on'], tSoundOff: ['소리 끔', 'Sound off'],
 
-    arTitle: ['목적지 도착', 'Destination reached'],
-    arBody: ['오늘의 루트를 끝까지 달렸습니다.', "You drove today's route to the end."],
-    arMissions: ['지난 미션', 'Missions passed'], arXp: ['얻은 XP', 'XP earned'], arRank: ['리그 순위', 'League place'],
-    arBonus: ['완주 보너스 +100 XP가 들어 있습니다.', 'Includes a +100 XP bonus for finishing.'],
-    arRankBtn: ['랭킹 보기', 'See the ranking'], arNextBtn: ['다른 루틴 고르기', 'Choose another routine'],
+    arTitle: ['도착했어요', 'You made it'],
+    arBody: ['오늘 일정을 다 끝냈어요.', "Today's schedule is done."],
+    arMissions: ['미션', 'Missions'], arXp: ['XP', 'XP'], arRank: ['순위', 'Rank'],
+    arBonus: ['완주 보너스 100 XP 포함', 'Includes a 100 XP finish bonus'],
+    arRankBtn: ['랭킹 보기', 'See ranking'], arNextBtn: ['다른 루틴 보기', 'Browse routines'],
 
-    dmTitle: ['시연 도구', 'Demo tools'],
-    dmLede: ['발표할 때 기다리지 않고 장면을 바로 보여 줍니다.', 'Jump straight to a scene when presenting.'],
-    dmSoon: ['시작 10초 전으로 가기', 'Jump to 10 seconds before start'], dmSoonD: ['경고, 카운트다운, 화면 잠금까지 이어집니다', 'Leads into the warning, countdown and lock'],
-    dmEnd: ['오늘 루트 한 번에 끝내기', "Finish today's route at once"], dmEndD: ['도착 화면과 랭킹 1위를 보여 줍니다', 'Shows the arrival screen and first place'],
-    dmSplash: ['첫 화면 다시 보기', 'Show the first screen again'], dmSplashD: ['처음 상태로 되돌립니다', 'Resets to the initial state'],
+    dmTitle: ['바로 보기', 'Quick preview'],
+    dmLede: ['기다리지 않고 화면을 확인할 수 있어요.', 'Jump to a screen without waiting.'],
+    dmSoon: ['시작 10초 전', '10 seconds before start'], dmSoonD: ['알림, 카운트다운, 잠금 화면', 'Alert, countdown, lock screen'],
+    dmEnd: ['오늘 일정 끝내기', "Finish today's schedule"], dmEndD: ['도착 화면', 'Arrival screen'],
+    dmSplash: ['처음으로', 'Back to start'], dmSplashD: ['첫 화면부터 다시 봐요', 'Start over from the first screen'],
 
     crTitle: ['사진 출처', 'Photo credits'],
-    crLede: ['인물 사진은 모두 위키미디어 공용에서 가져와 잘라 썼습니다.', 'All portraits come from Wikimedia Commons and were cropped.'],
+    crLede: ['인물 사진은 위키미디어 공용에서 가져왔어요.', 'Portraits are from Wikimedia Commons.'],
 
-    inKicker: ['Life Navigation 시안', 'Life Navigation prototype'],
-    inTitle: ['계획을 세워 주는 앱이 아닙니다. 지금 할 일 앞까지 데려다줍니다.', 'It does not plan your day. It takes you to the next thing to do.'],
-    inBody: ['되고 싶은 모습을 목적지로 정하면, 오늘 할 일을 내비게이션처럼 하나씩 안내합니다. 시작 시간이 다가오면 경고하고, 놓치면 화면을 잠급니다.', 'Set who you want to become as the destination, and today is guided one task at a time like a navigation app. It warns you as the start time nears and locks the screen if you miss it.'],
-    inHow: ['써 보는 순서', 'How to try it'],
-    inS1: ['오른쪽 화면에서 ‘목적지 정하기’를 누릅니다.', 'Tap “Set a destination” on the screen to the right.'],
-    inS2: ['루틴을 고르고 ‘미션 시작’으로 하나씩 끝냅니다.', 'Choose a routine, then finish missions one by one with “Start mission”.'],
-    inS3: ['오른쪽 위 시연 도구에서 임박 경고와 도착 화면을 바로 볼 수 있습니다.', 'Use the demo tools at the top right to jump to the warning and arrival screens.'],
-    inPhone: ['휴대폰에서 이 주소를 열면 화면 전체로 실행됩니다.', 'Open this address on a phone and it runs full screen.'],
-    inApkSub: ['APK 파일, 1.4MB', 'APK file, 1.4 MB'],
-    inFoot: ['2조 프로토타입. 인물 일정은 공개 자료를 바탕으로 다시 짠 예시입니다.', 'Team 2 prototype. People’s schedules are examples rebuilt from public material.']
+    inTitle: ['오늘 할 일을 길 안내처럼', 'Your day, turn by turn'],
+    inBody: ['따라 하고 싶은 사람이나 목표를 고르면 하루 일정이 경로로 만들어져요. 시작 시간이 되면 알려주고, 놓치면 화면이 10초 동안 잠겨요.', 'Pick a person or a goal and the day becomes a route. It tells you when it is time to start, and locks the screen for 10 seconds if you miss it.'],
+    inHow: ['사용 방법', 'How it works'],
+    inS1: ['시작하기를 누르고 루틴을 골라요.', 'Tap Get started and pick a routine.'],
+    inS2: ['시간이 되면 시작을 눌러 미션을 끝내요.', 'When it is time, tap Start and finish the mission.'],
+    inS3: ['지도 오른쪽 맨 아래 버튼으로 알림과 도착 화면을 바로 볼 수 있어요.', 'The bottom button on the right of the map jumps to the alert and arrival screens.'],
+    inPhone: ['휴대폰으로 접속하면 전체 화면으로 열려요.', 'On a phone it opens full screen.'],
+    inApkSub: ['APK, 1.5MB', 'APK, 1.5 MB'],
+    inFoot: ['2조 프로토타입이에요. 인물 일정은 공개 자료를 참고해서 만든 예시예요.', 'A prototype by Team 2. People’s schedules are examples based on public material.']
   };
 
   var REPO = 'https://github.com/jbh99/life-navigation';
@@ -165,156 +165,89 @@
   S.route = buildRoute('english', { done: 3 });
 
   /* ───────── 화면: 주행 ───────── */
-  function tools() {
-    return '<div class="tools">'
-      + '<button class="tool tool-text" data-act="lang" aria-label="' + t('langLabel') + '">' + t('langTo') + '</button>'
-      + '<button class="tool" data-act="sound" aria-label="' + t(S.sound ? 'soundOn' : 'soundOff') + '" aria-pressed="' + S.sound + '">' + ic(S.sound ? 'soundOn' : 'soundOff', 20) + '</button>'
-      + '<button class="tool" data-act="sheet" data-arg="demo" aria-label="' + t('demo') + '">' + ic('sliders', 20) + '</button>'
-      + '</div>';
+  function logo(size) {
+    return '<svg class="logo" width="' + size + '" height="' + size + '" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2F6BFF"/><path d="M16 6.5l7.2 18-7.2-4.1-7.2 4.1z" fill="#fff"/></svg>';
+  }
+  function langBtn() {
+    return '<button class="ibtn ibtn-text" data-act="lang" aria-label="' + t('langLabel') + '">' + t('langTo') + '</button>';
+  }
+  function row(act, arg, icon, title, sub, tail) {
+    return '<li><button class="row" data-act="' + act + '"' + (arg ? ' data-arg="' + arg + '"' : '') + '><span class="row-ic">' + ic(icon, 20) + '</span>'
+      + '<span class="row-main"><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</span>' + ic(tail || 'chevR', 18) + '</button></li>';
+  }
+
+  function sceneData() {
+    var r = S.route, last = r.missions[r.missions.length - 1];
+    return {
+      key: r.id, face: r.def.person ? PEOPLE[r.def.person].face : null, end: t('arrive') + ' ' + last.time,
+      stops: r.missions.map(function (x) { return { time: x.time, name: t(x.name), state: x.state }; })
+    };
+  }
+  function drawMap() {
+    var host = $('#map'); if (!host) return;
+    var old = host.querySelector('.pins'); if (old) host.removeChild(old);
+    var ok = !!window.LNScene && LNScene.attach(host, sceneData(), { mode: S.ov && S.ov.type === 'splash' ? 'overview' : 'drive', top: 150 });
+    $('#app').classList.toggle('no-gl', !ok);
   }
 
   function viewDrive() {
     var r = S.route, live = nowMission(), n = r.missions.length, d = passedCount();
+    var locked = r.missions.filter(function (q) { return q.state === 'locked'; });
     /* 미션 사이 카운트다운 동안에는 다음 미션을 미리 보여 준다 */
-    var now = live || (S.stepping ? r.missions.filter(function (q) { return q.state === 'locked'; })[0] : null);
-    var sign = now
-      ? '<div class="g-arrow">' + ic('arrowUp', 46) + '</div>'
-        + '<div class="g-body">'
-        + (live ? '<p class="g-when"><b id="waitT">' + clock(S.wait) + '</b><span>' + t('startWithin') + '</span></p>' : '<p class="g-k">' + t('nextUp') + '</p>')
-        + '<p class="g-name">' + t(now.name) + '</p>'
-        + '<p class="g-meta"><span>' + now.time + '</span><span>+' + now.xp + ' XP</span></p>'
-        + '</div>'
-      : '<div class="g-arrow">' + ic('flag', 42) + '</div>'
-        + '<div class="g-body"><p class="g-name">' + t('arrivedTitle') + '</p><p class="g-meta"><span>' + t('arrivedSub') + '</span></p></div>';
-    var cta = now
-      ? '<button class="btn btn-go" data-act="startMission"' + (live ? '' : ' disabled') + '>' + t('startMission') + '</button>'
-        + '<button class="btn btn-quiet" data-act="skip"' + (live ? '' : ' disabled') + '>' + t('skip') + '</button>'
-      : '<button class="btn btn-go" data-act="tab" data-arg="routines">' + t('pickNext') + '</button>';
+    var now = live || (S.stepping ? locked[0] : null);
+    var after = now ? (live ? locked[0] : locked[1]) : null;
+    var last = r.missions[n - 1];
+    var turn = now
+      ? '<span class="turn-ic">' + ic('arrowUp', 32) + '</span>'
+        + '<div class="turn-body">'
+        + (live ? '<p class="turn-when">' + t('startPre') + '<b id="waitT">' + clock(S.wait) + '</b>' + t('startPost') + '</p>' : '<p class="turn-when">' + t('nextUp') + '</p>')
+        + '<p class="turn-name">' + t(now.name) + '</p></div>'
+        + '<p class="turn-side"><b>' + now.time + '</b><span>+' + now.xp + ' XP</span></p>'
+      : '<span class="turn-ic">' + ic('flag', 28) + '</span>'
+        + '<div class="turn-body"><p class="turn-when">' + t('arrivedSub') + '</p><p class="turn-name">' + t('arrivedTitle') + '</p></div>';
+    var btns = now
+      ? '<button class="btn btn-main" data-act="startMission"' + (live ? '' : ' disabled') + '>' + t('startMission') + '</button>'
+        + '<button class="btn btn-sub" data-act="skip"' + (live ? '' : ' disabled') + '>' + t('skip') + '</button>'
+      : '<button class="btn btn-main" data-act="tab" data-arg="routines">' + t('pickNext') + '</button>';
     return '<section class="drive">'
-      + '<header class="bar"><div class="bar-dest"><span class="bar-k">' + t('dest') + '</span><strong>' + t(r.def.goal) + '</strong></div>' + tools() + '</header>'
-      + '<div class="gantry"><div class="sign sign-main"><span class="exit-tab">D-' + r.def.days + '</span>' + sign + '</div></div>'
-      + '<div class="map" id="map" tabindex="0" aria-label="' + t(r.def.name) + '"></div>'
-      + '<div class="cta">' + cta + '<span class="cta-count" aria-label="' + d + ' / ' + n + '"><b>' + d + '</b>/' + n + '</span></div>'
-      + '</section>';
-  }
-
-  /* 지도: 아래에서 위로 올라가는 도로와 미션 표지 */
-  var geo = null, markFrac = 0, markAnim = 0;
-  function drawMap() {
-    var host = $('#map'); if (!host) return;
-    var r = S.route, ms = r.missions, n = ms.length;
-    var W = host.clientWidth || 340, H0 = host.clientHeight || 380;
-    var step = Math.max(56, (H0 - 70) / (n + 0.9));
-    var H = Math.max(H0, Math.round(step * (n + 0.9) + 70));
-    var cx = Math.round(W * 0.15) + 10, amp = Math.min(15, W * 0.04), y0 = H - 24;
-    var pts = [{ x: cx, y: y0 }];
-    for (var i = 0; i < n; i++) pts.push({ x: cx + (i % 2 ? amp : -amp), y: y0 - (i + 0.9) * step });
-    pts.push({ x: cx, y: y0 - (n + 0.9) * step });
-    var d = 'M' + pts[0].x + ' ' + pts[0].y;
-    for (i = 1; i < pts.length; i++) {
-      var a = pts[i - 1], b = pts[i], my = (a.y + b.y) / 2;
-      d += ' C' + a.x + ' ' + my + ' ' + b.x + ' ' + my + ' ' + b.x + ' ' + b.y;
-    }
-    var left = cx + amp + 30, plateW = W - left - 14;
-    var streets = '';
-    for (i = 0; i < pts.length - 1; i += 2) {
-      var sy = Math.round((pts[i].y + pts[i + 1].y) / 2);
-      streets += '<path d="M0 ' + (sy + 6) + ' L' + W + ' ' + (sy - 8) + '"/>';
-    }
-    streets += '<path d="M' + Math.round(W * 0.62) + ' 0 L' + Math.round(W * 0.7) + ' ' + H + '"/>';
-    var dots = '', posts = '';
-    ms.forEach(function (x, k) {
-      var p = pts[k + 1];
-      posts += '<path d="M' + p.x + ' ' + p.y + ' H' + left + '"/>';
-      dots += '<circle class="dot dot-' + x.state + '" cx="' + p.x + '" cy="' + p.y + '" r="7"/>';
-    });
-    var end = pts[pts.length - 1];
-    var face = r.def.person ? PEOPLE[r.def.person].face : null;
-    var marker = face
-      ? '<clipPath id="mkClip"><circle r="14"/></clipPath><circle r="17" class="mk-ring"/><image href="' + face + '" x="-14" y="-14" width="28" height="28" clip-path="url(#mkClip)" preserveAspectRatio="xMidYMid slice"/>'
-      : '<circle r="15" class="mk-ring"/><circle r="12" class="mk-body"/><path id="mkArrow" class="mk-arrow" d="M0 -7 L5.6 6 L0 2.9 L-5.6 6z"/>';
-    var plates = ms.map(function (x, k) {
-      var p = pts[k + 1];
-      var st = x.state === 'done' ? ic('check', 16) : x.state === 'skip' ? '<span class="stop-skip">' + t('skipped') + '</span>' : x.state === 'locked' ? ic('lock', 14) : '';
-      return '<div class="stop stop-' + x.state + '" style="top:' + p.y + 'px;left:' + left + 'px;width:' + plateW + 'px">'
-        + '<span class="stop-t">' + x.time + '</span>'
-        + '<span class="stop-n">' + ic(x.icon, 16) + '<span>' + t(x.name) + '</span></span>'
-        + '<span class="stop-s">' + st + '</span></div>';
-    }).join('');
-    var last = ms[ms.length - 1];
-    host.innerHTML = '<div class="map-in" style="height:' + H + 'px">'
-      + '<svg class="map-svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">'
-      + '<g class="streets">' + streets + '</g>'
-      + '<g class="posts">' + posts + '<path d="M' + end.x + ' ' + end.y + ' H' + left + '"/></g>'
-      + '<path id="road" class="road" d="' + d + '"/>'
-      + '<path id="roadDone" class="road-done" d="' + d + '"/>'
-      + '<path class="road-line" d="' + d + '"/>'
-      + dots
-      + '<circle class="dot dot-end" cx="' + end.x + '" cy="' + end.y + '" r="8"/>'
-      + '<g id="marker">' + marker + '</g>'
-      + '</svg>'
-      + plates
-      + '<div class="stop stop-end" style="top:' + end.y + 'px;left:' + left + 'px">' + ic('flag', 16) + '<span>' + t('arrive') + ' ' + last.time + '</span></div>'
-      + '<div class="stop-start" style="top:' + (y0 + 2) + 'px;left:' + left + 'px">' + t('start') + ' ' + r.wake + '</div>'
-      + '</div>';
-
-    var road = $('#road'), total = road.getTotalLength();
-    var lens = pts.map(function (p) {            /* 도로는 위로만 올라가므로 y로 이분 탐색한다 */
-      var lo = 0, hi = total;
-      for (var k = 0; k < 22; k++) { var mid = (lo + hi) / 2; if (road.getPointAtLength(mid).y > p.y) lo = mid; else hi = mid; }
-      return (lo + hi) / 2;
-    });
-    geo = { road: road, total: total, lens: lens };
-    var passed = passedCount();
-    var target = passed >= n ? 1 : lens[passed] / total;
-    placeMarker(markFrac);
-    moveMarker(target);
-    var nowY = pts[Math.min(n, passed + 1)].y;
-    host.scrollTop = Math.max(0, Math.min(H - H0, nowY - H0 * 0.55));
-  }
-  function placeMarker(frac) {
-    if (!geo) return;
-    var L = geo.total * Math.max(0, Math.min(1, frac));
-    var p = geo.road.getPointAtLength(L), q = geo.road.getPointAtLength(Math.min(geo.total, L + 3));
-    var mk = $('#marker'); if (!mk) return;
-    mk.setAttribute('transform', 'translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')');
-    var arrow = $('#mkArrow');
-    if (arrow) {
-      var ang = (q.y === p.y && q.x === p.x) ? 0 : Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 90;
-      arrow.setAttribute('transform', 'rotate(' + ang.toFixed(1) + ')');
-    }
-    var dn = $('#roadDone'); if (dn) dn.style.strokeDasharray = L.toFixed(1) + ' ' + (geo.total + 10).toFixed(0);
-  }
-  function moveMarker(target) {
-    cancelAnimationFrame(markAnim);
-    if (reduceMotion || Math.abs(target - markFrac) < 0.001) { markFrac = target; placeMarker(target); return; }
-    var from = markFrac, t0 = performance.now(), dur = 900;
-    (function stepFn(now) {
-      var k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      markFrac = from + (target - from) * e; placeMarker(markFrac);
-      if (k < 1) markAnim = requestAnimationFrame(stepFn);
-    })(t0);
+      + '<div class="mapwrap">'
+      + '<div class="map" id="map"></div>'
+      + '<ol class="tl">' + r.missions.map(function (x) {
+        return '<li class="tl-' + x.state + '"><time>' + x.time + '</time><span>' + t(x.name) + '</span><i>' + (x.state === 'done' ? t('doneTag') : x.state === 'skip' ? t('skipped') : '') + '</i></li>';
+      }).join('') + '</ol>'
+      + '<div class="turn">' + turn + '</div>'
+      + (after ? '<p class="then"><span>' + t('then') + '</span>' + ic(after.icon, 16) + '<b>' + after.time + '</b>' + t(after.name) + '</p>' : '')
+      + '<div class="mapbtns">' + langBtn()
+      + '<button class="ibtn" data-act="sound" aria-label="' + t(S.sound ? 'soundOn' : 'soundOff') + '" aria-pressed="' + S.sound + '">' + ic(S.sound ? 'soundOn' : 'soundOff', 20) + '</button>'
+      + '<button class="ibtn" data-act="sheet" data-arg="demo" aria-label="' + t('demo') + '">' + ic('play', 20) + '</button></div>'
+      + '</div>'
+      + '<div class="panel">'
+      + '<div class="panel-top"><p class="eta"><b>' + last.time + '</b>' + t('etaLabel') + '</p>'
+      + '<p class="left">' + (n - d > 0 ? t('leftN', { n: n - d }) : t('leftNone')) + '</p></div>'
+      + '<div class="prog" role="img" aria-label="' + d + ' / ' + n + '"><i style="width:' + (d / n * 100).toFixed(1) + '%"></i></div>'
+      + '<p class="panel-dest">' + ic('place', 16) + '<span>' + t(r.def.goal) + '</span><em>D-' + r.def.days + '</em></p>'
+      + '<div class="panel-btns">' + btns + '</div>'
+      + '</div></section>';
   }
 
   /* ───────── 화면: 루틴 ───────── */
+  function pageHead(title, sub) {
+    return '<header class="page-head"><h1>' + title + '</h1>' + langBtn() + '</header>' + (sub ? '<p class="lede">' + sub + '</p>' : '');
+  }
   function viewRoutines() {
     var people = ['jensen', 'musk', 'cook', 'altman'];
     var themes = Object.keys(ROUTES).filter(function (k) { return ROUTES[k].kind === 'theme'; });
-    return '<section class="page">'
-      + '<header class="page-head"><h1 class="h1">' + t('routinesTitle') + '</h1>' + tools() + '</header>'
-      + '<p class="lede">' + t('routinesLede') + '</p>'
+    return '<section class="page">' + pageHead(t('routinesTitle'), t('routinesLede'))
       + '<h2 class="h2">' + t('byPerson') + '</h2>'
-      + '<div class="people">' + people.map(function (k, i) {
+      + '<div class="people">' + people.map(function (k) {
         var p = PEOPLE[k];
-        return '<button class="pcard' + (i === 0 ? ' pcard-lg' : '') + '" data-act="detail" data-arg="' + p.route + '">'
-          + '<img src="' + p.photo + '" alt="" loading="lazy">'
-          + '<span class="pcard-cap"><b>' + t(p.name) + '</b><span>' + t(p.role) + '</span></span></button>';
+        return '<button class="pcard" data-act="detail" data-arg="' + p.route + '"><img src="' + p.photo + '" alt="" loading="lazy">'
+          + '<b>' + t(p.name) + '</b><span>' + t(ROUTES[p.route].goal) + '</span></button>';
       }).join('') + '</div>'
       + '<h2 class="h2">' + t('byTheme') + '</h2>'
       + '<ul class="rows">' + themes.map(function (id) {
         var d = ROUTES[id];
-        return '<li><button class="row" data-act="detail" data-arg="' + id + '"><span class="row-ic">' + ic(d.icon, 22) + '</span>'
-          + '<span class="row-main"><b>' + t(d.name) + '</b><span>' + t(d.goal) + '</span></span>' + ic('chevR', 18) + '</button></li>';
+        return row('detail', id, d.icon, t(d.name), t(d.goal));
       }).join('') + '</ul></section>';
   }
 
@@ -322,58 +255,49 @@
   function viewRank() {
     var s = sortedRank(), pos = myRank();
     var msg = pos === 1 ? t('rankTop') : t('rankGap', { n: num(s[pos - 2].score - s[pos - 1].score + 1) });
-    return '<section class="page">'
-      + '<header class="page-head"><h1 class="h1">' + t('rankTitle') + '</h1>' + tools() + '</header>'
-      + '<p class="lede">' + t('rankLede') + '</p>'
-      + '<div class="sign rank-sign"><p class="rank-pos"><span>' + t('rankOf') + '</span><b>' + t('rankPos', { n: pos }) + '</b></p><p class="rank-msg">' + msg + '</p></div>'
+    return '<section class="page">' + pageHead(t('rankTitle'), t('rankLede'))
+      + '<div class="mypos"><p><b>' + t('rankPos', { n: pos }) + '</b><span>' + t('rankOf') + '</span></p><p class="mypos-msg">' + msg + '</p></div>'
       + '<ol class="rank">' + s.map(function (r, i) {
         var nm = t(r.name);
-        return '<li class="rk' + (r.me ? ' is-me' : '') + (i < 3 ? ' is-top' : '') + '"><span class="rk-n">' + (i + 1) + '</span>'
-          + '<span class="rk-av" aria-hidden="true">' + nm.charAt(0) + '</span>'
-          + '<span class="rk-main"><b>' + nm + (r.me ? '<i>' + t('me') + '</i>' : '') + '</b><span>Lv.' + r.lv + '<em>' + t('streakN', { n: r.streak }) + '</em></span></span>'
+        return '<li class="rk' + (r.me ? ' is-me' : '') + '"><span class="rk-n">' + (i + 1) + '</span>'
+          + '<span class="av" aria-hidden="true">' + nm.charAt(0) + '</span>'
+          + '<span class="rk-main"><b>' + nm + (r.me ? '<i>' + t('me') + '</i>' : '') + '</b><span>Lv.' + r.lv + ' ' + t('streakN', { n: r.streak }) + '</span></span>'
           + '<span class="rk-score">' + num(r.score) + '</span></li>';
       }).join('') + '</ol></section>';
   }
 
   /* ───────── 화면: 내 정보 ───────── */
   function viewMe() {
-    var me = meRow(), on = BADGES.filter(function (b) { return b.on; }).length;
-    var stats = [[S.streak, 'stStreak', 'flame'], [S.done, 'stDone', 'check'], ['72%', 'stArrive', 'flag'], [t('rankPos', { n: myRank() }), 'stRank', 'trophy']];
-    return '<section class="page">'
-      + '<header class="page-head"><h1 class="h1">' + t('meTitle') + '</h1>' + tools() + '</header>'
-      + '<div class="me"><span class="me-av" aria-hidden="true">' + t(me.name).charAt(0) + '</span>'
-      + '<div class="me-main"><b>' + t(me.name) + '</b><span>' + t('doer') + '</span></div><span class="me-lv">Lv.' + S.level + '</span></div>'
+    var me = meRow();
+    var stats = [[S.streak + t('dayUnit'), 'stStreak'], [S.done + t('cntUnit'), 'stDone'], ['72%', 'stArrive'], [t('rankPos', { n: myRank() }), 'stRank']];
+    return '<section class="page">' + pageHead(t('meTitle'))
+      + '<div class="me"><span class="av av-lg" aria-hidden="true">' + t(me.name).charAt(0) + '</span>'
+      + '<div class="me-main"><b>' + t(me.name) + '</b><span>Lv.' + S.level + '</span></div></div>'
       + '<div class="xp"><div class="xp-top"><span>XP</span><span><b>' + num(S.xp) + '</b> / ' + num(S.xpMax) + '</span></div>'
-      + '<div class="xp-track"><i style="width:' + Math.min(100, S.xp / S.xpMax * 100).toFixed(1) + '%"></i></div></div>'
-      + '<dl class="stats">' + stats.map(function (x) {
-        return '<div><dt>' + ic(x[2], 16) + t(x[1]) + '</dt><dd>' + x[0] + '</dd></div>';
-      }).join('') + '</dl>'
-      + '<div class="h2-row"><h2 class="h2">' + t('badges') + '</h2><span>' + t('badgesN', { a: on, b: BADGES.length }) + '</span></div>'
+      + '<div class="prog"><i style="width:' + Math.min(100, S.xp / S.xpMax * 100).toFixed(1) + '%"></i></div></div>'
+      + '<dl class="stats">' + stats.map(function (x) { return '<div><dt>' + t(x[1]) + '</dt><dd>' + x[0] + '</dd></div>'; }).join('') + '</dl>'
+      + '<h2 class="h2">' + t('badges') + '<span>' + BADGES.filter(function (b) { return b.on; }).length + '/' + BADGES.length + '</span></h2>'
       + '<ul class="badges">' + BADGES.map(function (b) {
         return '<li class="' + (b.on ? 'on' : 'off') + '"><span>' + ic(b.on ? b.icon : 'lock', 22) + '</span>' + t(b.name) + '</li>';
       }).join('') + '</ul>'
       + '<h2 class="h2">' + t('more') + '</h2>'
       + '<ul class="rows">'
-      + '<li><button class="row" data-act="replay"><span class="row-ic">' + ic('refresh', 22) + '</span><span class="row-main"><b>' + t('replay') + '</b></span>' + ic('chevR', 18) + '</button></li>'
-      + '<li><button class="row" data-act="sheet" data-arg="credits"><span class="row-ic">' + ic('image', 22) + '</span><span class="row-main"><b>' + t('credits') + '</b></span>' + ic('chevR', 18) + '</button></li>'
-      + (inApp ? '' : '<li><a class="row" href="' + APK + '" download><span class="row-ic">' + ic('download', 22) + '</span><span class="row-main"><b>' + t('getApk') + '</b></span>' + ic('chevR', 18) + '</a></li>')
-      + '<li><a class="row" href="' + REPO + '" target="_blank" rel="noopener"><span class="row-ic">' + ic('branch', 22) + '</span><span class="row-main"><b>' + t('source') + '</b></span>' + ic('external', 18) + '</a></li>'
+      + row('replay', '', 'place', t('replay'))
+      + row('sheet', 'credits', 'image', t('credits'))
+      + (inApp ? '' : '<li><a class="row" href="' + APK + '" download><span class="row-ic">' + ic('download', 20) + '</span><span class="row-main"><b>' + t('getApk') + '</b></span>' + ic('chevR', 18) + '</a></li>')
+      + '<li><a class="row" href="' + REPO + '" target="_blank" rel="noopener"><span class="row-ic">' + ic('branch', 20) + '</span><span class="row-main"><b>' + t('source') + '</b></span>' + ic('external', 18) + '</a></li>'
       + '</ul></section>';
   }
 
   /* ───────── 겹쳐 뜨는 화면 ───────── */
   function ovSplash() {
     return '<div class="splash">'
-      + '<div class="sign splash-sign">'
-      + '<p class="wordmark">LIFE<br>NAVIGATION</p>'
-      + '<p class="splash-line">' + t('splashLine') + '</p>'
-      + '<div class="splash-road" aria-hidden="true"><i class="sr-line"></i><i class="sr-car">' + ic('navArrow', 18) + '</i><i class="sr-flag">' + ic('flag', 18) + '</i></div>'
-      + '<p class="splash-dist"><span>' + t('splashDist') + '</span><b>' + t('days', { n: S.route.def.days }) + '</b></p>'
-      + '</div>'
-      + '<div class="splash-btns"><button class="btn btn-go" data-act="onboard">' + t('splashStart') + '</button>'
-      + '<button class="btn btn-quiet" data-act="closeOv">' + t('splashLook') + '</button></div>'
-      + '<div class="splash-tools">' + '<button class="tool tool-text" data-act="lang" aria-label="' + t('langLabel') + '">' + t('langTo') + '</button></div>'
-      + '</div>';
+      + '<p class="brand">' + logo(28) + '<b>Life Navigation</b>' + langBtn() + '</p>'
+      + '<div class="splash-card">'
+      + '<h1>' + t('splashLine').replace('\n', '<br>') + '</h1>'
+      + '<button class="btn btn-main" data-act="onboard">' + t('splashStart') + '</button>'
+      + '<button class="btn btn-sub" data-act="closeOv">' + t('splashLook') + '</button>'
+      + '</div></div>';
   }
 
   function ovDetail(o) {
@@ -383,20 +307,20 @@
       : [[t('days', { n: def.days }), t('fDays')], [t('countN', { n: ms.length }), t('fCount')], ['+' + xp, t('fXp')]];
     var cr = p ? CREDITS.filter(function (c) { return c.who === def.person; })[0] : null;
     return '<div class="detail">'
-      + '<button class="back" data-act="closeOv" aria-label="' + t('back') + '">' + ic('chevL', 22) + '</button>'
-      + (p
-        ? '<figure class="hero"><img src="' + p.photo + '" alt="' + t(p.name) + '"><figcaption class="sign sign-cap"><b>' + t(p.name) + '</b><span>' + t(p.role) + '</span></figcaption></figure>'
-        : '<div class="hero-theme"><div class="sign sign-cap"><span class="ht-ic">' + ic(def.icon, 30) + '</span><b>' + t(def.name) + '</b><span>' + t(def.goal) + '</span></div></div>')
+      + '<button class="ibtn back" data-act="closeOv" aria-label="' + t('back') + '">' + ic('chevL', 22) + '</button>'
+      + (p ? '<img class="hero" src="' + p.photo + '" alt="' + t(p.name) + '">' : '<div class="hero-none"></div>')
       + '<div class="detail-body">'
+      + (p ? '<h1>' + t(p.name) + '</h1><p class="detail-role">' + t(p.role) + '</p>'
+           : '<h1>' + t(def.name) + '</h1><p class="detail-role">' + t(def.goal) + '</p>')
       + '<p class="detail-line">' + t(def.line) + '</p>'
-      + '<dl class="facts">' + facts.map(function (f) { return '<div><dd>' + f[0] + '</dd><dt>' + f[1] + '</dt></div>'; }).join('') + '</dl>'
+      + '<dl class="facts">' + facts.map(function (f) { return '<div><dt>' + f[1] + '</dt><dd>' + f[0] + '</dd></div>'; }).join('') + '</dl>'
       + '<h2 class="h2">' + t('dayPlan') + '</h2>'
       + '<ol class="plan">' + ms.map(function (x) {
-        return '<li><time>' + x.time + '</time><span class="plan-ic">' + ic(x.icon, 18) + '</span><span class="plan-n">' + t(x.name) + '</span><span class="plan-xp">+' + x.xp + '</span></li>';
+        return '<li><time>' + x.time + '</time><span class="plan-n">' + t(x.name) + '</span><span class="plan-xp">+' + x.xp + '</span></li>';
       }).join('') + '</ol>'
       + (p ? '<p class="note">' + t('personNote') + '</p><p class="note">' + t('photo') + ' ' + t(p.taken) + ', ' + cr.author + ', ' + cr.license + '</p>' : '')
       + '</div>'
-      + '<div class="detail-cta"><button class="btn btn-go" data-act="startRoute" data-arg="' + o.id + '">' + t('startThis') + '</button></div>'
+      + '<div class="foot"><button class="btn btn-main" data-act="startRoute" data-arg="' + o.id + '">' + t('startThis') + '</button></div>'
       + '</div>';
   }
 
@@ -404,15 +328,14 @@
     var body = '', foot = '';
     if (o.step === 0) {
       body = '<h2 class="ob-q">' + t('obQ1') + '</h2><ul class="rows">' + GROUPS.map(function (g) {
-        return '<li><button class="row" data-act="obGroup" data-arg="' + g.id + '"><span class="row-ic">' + ic(g.icon, 22) + '</span>'
-          + '<span class="row-main"><b>' + t(g.name) + '</b><span>' + t(g.desc) + '</span></span>' + ic('chevR', 18) + '</button></li>';
+        return row('obGroup', g.id, g.icon, t(g.name), t(g.desc));
       }).join('') + '</ul>';
     } else if (o.step === 1) {
       var ids = Object.keys(ROUTES).filter(function (k) { return ROUTES[k].group === o.group; });
       body = '<h2 class="ob-q">' + t('obQ2') + '</h2><ul class="rows">' + ids.map(function (id) {
         var d = ROUTES[id], p = d.person ? PEOPLE[d.person] : null;
         return '<li><button class="row" data-act="obPick" data-arg="' + id + '">'
-          + (p ? '<img class="row-face" src="' + p.face + '" alt="">' : '<span class="row-ic">' + ic(d.icon, 22) + '</span>')
+          + (p ? '<img class="row-face" src="' + p.face + '" alt="">' : '<span class="row-ic">' + ic(d.icon, 20) + '</span>')
           + '<span class="row-main"><b>' + t(p ? p.name : d.name) + '</b><span>' + t(d.goal) + '</span></span>' + ic('chevR', 18) + '</button></li>';
       }).join('') + '</ul>';
     } else if (o.step === 2) {
@@ -420,74 +343,72 @@
       body = '<h2 class="ob-q">' + t('obQ3') + '</h2>'
         + '<label class="ob-time"><input type="time" id="obWake" value="' + o.wake + '" aria-label="' + t('obQ3') + '"></label>'
         + '<p class="ob-help">' + t('wakeHelp') + '</p>'
-        + '<h2 class="ob-q ob-q2">' + t('obQ3b') + '</h2><ul class="rows opts">' + conds.map(function (c) {
-          return '<li><button class="row' + (o.cond === c[0] ? ' is-on' : '') + '" data-act="obCond" data-arg="' + c[0] + '" aria-pressed="' + (o.cond === c[0]) + '">'
-            + '<span class="row-main"><b>' + t(c[1]) + '</b><span>' + t(c[2]) + '</span></span><span class="opt-mark">' + ic('check', 18) + '</span></button></li>';
+        + '<h2 class="ob-q ob-q2">' + t('obQ3b') + '</h2><ul class="opts">' + conds.map(function (c) {
+          return '<li><button class="opt' + (o.cond === c[0] ? ' is-on' : '') + '" data-act="obCond" data-arg="' + c[0] + '" aria-pressed="' + (o.cond === c[0]) + '">'
+            + '<span><b>' + t(c[1]) + '</b><span>' + t(c[2]) + '</span></span><i>' + ic('check', 16) + '</i></button></li>';
         }).join('') + '</ul>';
-      foot = '<button class="btn btn-go" data-act="obNext">' + t('next') + '</button>';
+      foot = '<button class="btn btn-main" data-act="obNext">' + t('next') + '</button>';
     } else {
       var def = ROUTES[o.pick], r = buildRoute(o.pick, { wake: o.wake, cond: o.cond });
       body = '<h2 class="ob-q">' + t('obQ4') + '</h2>'
-        + '<div class="sign ob-sign"><span class="exit-tab">D-' + def.days + '</span><div class="g-arrow">' + ic('arrowUp', 40) + '</div>'
-        + '<div class="g-body"><p class="g-k">' + t('dest') + '</p><p class="g-name">' + t(def.goal) + '</p></div></div>'
+        + '<div class="ob-dest"><span>' + ic('place', 22) + '</span><div><p>' + t('dest') + '</p><b>' + t(def.goal) + '</b></div></div>'
         + '<dl class="sum">'
         + '<div><dt>' + t('sumRoutine') + '</dt><dd>' + t(def.name) + '</dd></div>'
         + '<div><dt>' + t('sumWake') + '</dt><dd>' + o.wake + '</dd></div>'
         + '<div><dt>' + t('sumCount') + '</dt><dd>' + t('countN', { n: r.missions.length }) + '</dd></div>'
         + '<div><dt>' + t('sumEta') + '</dt><dd>' + t('etaDate', { d: dateAfter(def.days), n: def.days }) + '</dd></div>'
         + '</dl>';
-      foot = '<button class="btn btn-go" data-act="obFinish">' + t('beginNav') + '</button>';
+      foot = '<button class="btn btn-main" data-act="obFinish">' + t('beginNav') + '</button>';
     }
     return '<div class="ob">'
-      + '<header class="ob-head"><button class="back back-inline" data-act="obBack" aria-label="' + t('back') + '">' + ic('chevL', 22) + '</button>'
-      + '<strong>' + t('obTitle') + '</strong><span class="ob-step">' + (o.step + 1) + '/4</span>'
-      + '<button class="tool" data-act="closeOv" aria-label="' + t('close') + '">' + ic('close', 20) + '</button></header>'
-      + '<div class="ob-bar"><i style="width:' + ((o.step + 1) * 25) + '%"></i></div>'
+      + '<header class="ob-head"><button class="ibtn" data-act="obBack" aria-label="' + t('back') + '">' + ic('chevL', 22) + '</button>'
+      + '<strong>' + t('obTitle') + '</strong>'
+      + '<button class="ibtn" data-act="closeOv" aria-label="' + t('close') + '">' + ic('close', 20) + '</button></header>'
+      + '<div class="prog prog-thin"><i style="width:' + ((o.step + 1) * 25) + '%"></i></div>'
       + '<div class="ob-body">' + body + '</div>'
-      + (foot ? '<div class="ob-foot">' + foot + '</div>' : '')
+      + (foot ? '<div class="foot">' + foot + '</div>' : '')
       + '</div>';
   }
 
   function ovMission(o) {
     var x = o.m;
-    return '<div class="mission"><div class="sign mission-sign">'
-      + '<header class="m-head"><span>' + t('mNow') + '</span><button class="tool tool-onsign" data-act="closeOv" aria-label="' + t('close') + '">' + ic('close', 20) + '</button></header>'
-      + '<div class="m-mid"><span class="m-ic">' + ic(x.icon, 34) + '</span>'
-      + '<h2 class="m-name">' + t(x.name) + '</h2><p class="m-hint" id="mHint">' + t(o.left > 0 ? x.hint : 'mOver') + '</p></div>'
-      + '<div class="m-time"><span>' + t('mLeft') + '</span><b id="mT">' + clock(o.left) + '</b></div>'
-      + '<div class="m-road" aria-hidden="true"><i class="m-fill" id="mFill"></i><i class="m-car" id="mCar">' + ic('navArrow', 16) + '</i><i class="m-flag">' + ic('flag', 16) + '</i></div>'
-      + '</div>'
-      + '<div class="m-btns"><button class="btn btn-go" data-act="complete">' + t('mDone') + '<span class="btn-xp">+' + x.xp + ' XP</span></button>'
-      + '<button class="btn btn-quiet" data-act="skipFromMission">' + t('mSkip') + '</button></div></div>';
+    return '<div class="mission">'
+      + '<header class="ob-head"><span class="ibtn-gap"></span><strong>' + t('mNow') + '</strong>'
+      + '<button class="ibtn" data-act="closeOv" aria-label="' + t('close') + '">' + ic('close', 20) + '</button></header>'
+      + '<div class="m-mid"><span class="m-ic">' + ic(x.icon, 30) + '</span>'
+      + '<h2 class="m-name">' + t(x.name) + '</h2><p class="m-hint" id="mHint">' + t(o.left > 0 ? x.hint : 'mOver') + '</p>'
+      + '<p class="m-time"><span>' + t('mLeft') + '</span><b id="mT">' + clock(o.left) + '</b></p>'
+      + '<div class="prog"><i id="mFill"></i></div></div>'
+      + '<div class="foot"><button class="btn btn-main" data-act="complete">' + t('mDone') + '<span>+' + x.xp + ' XP</span></button>'
+      + '<button class="btn btn-sub" data-act="skipFromMission">' + t('mSkip') + '</button></div></div>';
   }
 
   function ovArrive(o) {
-    return '<div class="arrive"><div class="sign arrive-sign">'
-      + '<span class="ar-flag">' + ic('flag', 44) + '</span>'
-      + '<h2 class="ar-title">' + t('arTitle') + '</h2>'
+    return '<div class="arrive">'
+      + '<div class="ar-mid"><span class="ar-ic">' + ic('check', 34) + '</span>'
+      + '<h2>' + t('arTitle') + '</h2>'
       + '<p class="ar-goal">' + t(S.route.def.goal) + '</p>'
       + '<p class="ar-body">' + t('arBody') + '</p>'
-      + '</div>'
-      + '<dl class="facts facts-wide"><div><dd>' + o.count + '</dd><dt>' + t('arMissions') + '</dt></div><div><dd>+' + num(o.xp) + '</dd><dt>' + t('arXp') + '</dt></div><div><dd>' + t('rankPos', { n: myRank() }) + '</dd><dt>' + t('arRank') + '</dt></div></dl>'
-      + '<p class="note note-center">' + t('arBonus') + '</p>'
-      + '<div class="m-btns"><button class="btn btn-go" data-act="arriveRank">' + t('arRankBtn') + '</button>'
-      + '<button class="btn btn-quiet" data-act="arriveNext">' + t('arNextBtn') + '</button></div></div>';
+      + '<dl class="facts"><div><dt>' + t('arMissions') + '</dt><dd>' + o.count + '</dd></div><div><dt>' + t('arXp') + '</dt><dd>+' + num(o.xp) + '</dd></div><div><dt>' + t('arRank') + '</dt><dd>' + t('rankPos', { n: myRank() }) + '</dd></div></dl>'
+      + '<p class="note">' + t('arBonus') + '</p></div>'
+      + '<div class="foot"><button class="btn btn-main" data-act="arriveRank">' + t('arRankBtn') + '</button>'
+      + '<button class="btn btn-sub" data-act="arriveNext">' + t('arNextBtn') + '</button></div></div>';
   }
 
   function sheetHtml(name) {
     var head = function (title, lede) {
-      return '<header class="sheet-head"><h2>' + title + '</h2><button class="tool" data-act="closeSheet" aria-label="' + t('close') + '">' + ic('close', 20) + '</button></header><p class="lede">' + lede + '</p>';
+      return '<header class="sheet-head"><h2>' + title + '</h2><button class="ibtn" data-act="closeSheet" aria-label="' + t('close') + '">' + ic('close', 20) + '</button></header><p class="lede">' + lede + '</p>';
     };
     if (name === 'demo') {
-      var rows = [['demoSoon', 'alert', 'dmSoon', 'dmSoonD'], ['demoEnd', 'flag', 'dmEnd', 'dmEndD'], ['demoSplash', 'refresh', 'dmSplash', 'dmSplashD']];
-      return head(t('dmTitle'), t('dmLede')) + '<ul class="rows">' + rows.map(function (r) {
-        return '<li><button class="row" data-act="' + r[0] + '"><span class="row-ic">' + ic(r[1], 22) + '</span><span class="row-main"><b>' + t(r[2]) + '</b><span>' + t(r[3]) + '</span></span>' + ic('chevR', 18) + '</button></li>';
-      }).join('') + '</ul>';
+      return head(t('dmTitle'), t('dmLede')) + '<ul class="rows">'
+        + row('demoSoon', '', 'alert', t('dmSoon'), t('dmSoonD'))
+        + row('demoEnd', '', 'flag', t('dmEnd'), t('dmEndD'))
+        + row('demoSplash', '', 'refresh', t('dmSplash'), t('dmSplashD')) + '</ul>';
     }
-    return head(t('crTitle'), t('crLede')) + '<ul class="rows credits">' + CREDITS.map(function (c) {
+    return head(t('crTitle'), t('crLede')) + '<ul class="rows">' + CREDITS.map(function (c) {
       var p = PEOPLE[c.who];
       return '<li><a class="row" target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(c.file.replace(/ /g, '_')) + '">'
-        + '<img class="row-face" src="' + p.face + '" alt=""><span class="row-main"><b>' + t(p.name) + '<i>' + t(c.use) + '</i></b><span>' + c.author + ', ' + c.license + '</span></span>' + ic('external', 18) + '</a></li>';
+        + '<img class="row-face" src="' + p.face + '" alt=""><span class="row-main"><b>' + t(p.name) + ' ' + t(c.use) + '</b><span>' + c.author + ', ' + c.license + '</span></span>' + ic('external', 18) + '</a></li>';
     }).join('') + '</ul>';
   }
 
@@ -505,6 +426,8 @@
     if (S.screen === 'drive') drawMap();
   }
   function renderOv() {
+    $('#app').classList.toggle('is-splash', !!S.ov && S.ov.type === 'splash');
+    if (S.screen === 'drive' && $('#map')) drawMap();
     var el = $('#ov');
     if (!S.ov) { el.hidden = true; el.innerHTML = ''; el.className = 'ov'; return; }
     var f = { splash: ovSplash, detail: ovDetail, onboard: ovOnboard, mission: ovMission, arrive: ovArrive }[S.ov.type];
@@ -557,7 +480,7 @@
     S.locked = true; clearAlarm();
     var el = $('#lock'), n = 10;
     var paint = function () {
-      el.innerHTML = '<div class="lock-in"><span class="lock-ic">' + ic('alert', 56) + '</span><h2>' + t('lockTitle') + '</h2><p>' + t('lockBody', { n: 10 }) + '</p><b class="lock-n">' + n + '</b></div>';
+      el.innerHTML = '<div class="lock-in"><span class="lock-ic">' + ic('lock', 30) + '</span><b class="lock-n">' + n + '</b><h2>' + t('lockTitle') + '</h2><p>' + t('lockBody', { n: n }) + '</p></div>';
     };
     paint(); el.hidden = false; beep(220, .5, .18);
     clearInterval(lockT);
@@ -586,9 +509,8 @@
     var o = S.ov; if (!o || o.type !== 'mission') return;
     var k = 1 - o.left / o.total;
     var tEl = $('#mT'); if (tEl) tEl.textContent = clock(o.left);
-    var fill = $('#mFill'), car = $('#mCar');
+    var fill = $('#mFill');
     if (fill) fill.style.width = (k * 100).toFixed(1) + '%';
-    if (car) car.style.left = (k * 100).toFixed(1) + '%';
     if (o.left <= 0) { var h = $('#mHint'); if (h) h.textContent = t('mOver'); }
   }
   function openMission() {
@@ -632,7 +554,7 @@
   }
   function startRoute(id, opt) {
     S.route = buildRoute(id, opt);
-    markFrac = 0; S.wait = 179; S.screen = 'drive'; S.booted = true;
+    if (window.LNScene) LNScene.reset(); S.wait = 179; S.screen = 'drive'; S.booted = true;
     S.ov = null; S.sheet = null; clearAlarm();
     renderAll();
     toast(t('tStarted', { n: t(S.route.def.person ? PEOPLE[S.route.def.person].name : S.route.def.name) }));
@@ -680,7 +602,7 @@
   /* ───────── 누르는 동작 ───────── */
   var ACT = {
     lang: function () { S.lang = S.lang === 'en' ? 'ko' : 'en'; try { localStorage.setItem('ln-lang', S.lang); } catch (e) {} renderAll(); },
-    sound: function () { S.sound = !S.sound; if (S.sound) { ambientOn(); beep(880, .15); } else ambientOff(); render(); toast(t(S.sound ? 'tSoundOn' : 'tSoundOff')); },
+    sound: function () { S.sound = !S.sound; if (S.sound) { ambientOn(); beep(880, .15); } else ambientOff(); renderAll(); toast(t(S.sound ? 'tSoundOn' : 'tSoundOff')); },
     tab: function (a) { S.screen = a; render(); },
     detail: function (a) { S.ov = { type: 'detail', id: a }; renderOv(); },
     startRoute: function (a) { startRoute(a); },
@@ -691,7 +613,7 @@
     obCond: function (a) { keepWake(); S.ov.cond = a; renderOv(); },
     obNext: function () { keepWake(); S.ov.step = 3; renderOv(); },
     obBack: function () { if (S.ov.step === 0) ACT.closeOv(); else { keepWake(); S.ov.step--; renderOv(); } },
-    obFinish: function () { var o = S.ov; startRoute(o.pick, { wake: o.wake, cond: o.cond }); toast(t('tReady')); },
+    obFinish: function () { var o = S.ov; startRoute(o.pick, { wake: o.wake, cond: o.cond }); },
     closeOv: function () {
       if (S.ov && S.ov.type === 'mission') clearInterval(missionT);
       S.ov = null; S.booted = true; renderOv();
@@ -716,7 +638,7 @@
     },
     demoSplash: function () {
       S.sheet = null; renderSheet();
-      S.route = buildRoute('english', { done: 3 }); markFrac = 0; S.wait = 179; S.screen = 'drive'; S.booted = false;
+      S.route = buildRoute('english', { done: 3 }); if (window.LNScene) LNScene.reset(); S.wait = 179; S.screen = 'drive'; S.booted = false;
       render(); S.ov = { type: 'splash' }; renderOv();
     }
   };
@@ -745,9 +667,6 @@
   window.LN = { back: back };
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') back(); });
 
-  var rz = 0;
-  window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(function () { if (S.screen === 'drive') drawMap(); }, 150); });
-
   /* ───────── 시작 ───────── */
   if (inApp) document.documentElement.classList.add('in-app');
   /* 주소 끝에 #routines, #rank, #me, #drive 또는 #jensen 같은 루틴 이름을 붙이면 그 화면으로 바로 연다 */
@@ -756,5 +675,4 @@
   else if (ROUTES[hash]) { S.screen = 'routines'; S.booted = true; S.ov = { type: 'detail', id: hash }; }
   else S.ov = { type: 'splash' };
   renderAll();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (S.screen === 'drive') drawMap(); });
 })();

@@ -46,7 +46,7 @@ public class MainActivity extends Activity {
         drawBehindSystemBars();
 
         web = new WebView(this);
-        web.setBackgroundColor(0xFFE8EBE4);
+        web.setBackgroundColor(0xFFFFFFFF);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
         WebSettings s = web.getSettings();

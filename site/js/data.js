@@ -12,143 +12,143 @@
       kind: 'theme', group: 'growth', icon: 'speech', wake: '07:00', days: 90,
       name: T('영어 회화', 'English conversation'),
       goal: T('영어로 편하게 대화하기', 'Speak English with ease'),
-      line: T('듣기, 따라 말하기, 단어 외우기를 하루에 조금씩 나눠서 합니다.', 'Listening, shadowing and vocabulary, spread through the day in small pieces.'),
+      line: T('듣기, 따라 말하기, 단어 외우기를 하루에 조금씩 나눠서 해요.', 'Listening, shadowing and vocabulary, spread through the day in small pieces.'),
       missions: [
-        m('07:00', 'water', 30, 60, 1, '물 500ml 마시기', 'Drink 500 ml of water', '일어나자마자 한 컵부터 마십니다.', 'Start with one glass right after waking.'),
-        m('08:00', 'pulse', 50, 120, 0, '아침 운동 15분', '15-minute morning workout', '가볍게 땀이 날 정도면 충분합니다.', 'A light sweat is enough.'),
-        m('09:00', 'headphones', 40, 120, 1, '영어 듣기 10분', '10 minutes of English listening', '자막 없이 한 번, 자막과 함께 한 번 듣습니다.', 'Once without subtitles, once with.'),
-        m('12:30', 'stretch', 50, 180, 0, '스트레칭 3분', '3-minute stretch', '목과 어깨를 천천히 풉니다.', 'Loosen your neck and shoulders slowly.'),
-        m('14:00', 'speech', 50, 120, 1, '따라 말하기 5분', '5 minutes of shadowing', '들리는 대로 소리 내어 따라 합니다.', 'Repeat aloud exactly what you hear.'),
-        m('16:00', 'pencil', 50, 120, 0, '단어 20개 외우기', 'Memorize 20 words', '문장과 함께 외우면 오래 남습니다.', 'Words stick better inside a sentence.'),
-        m('20:00', 'book', 60, 180, 1, '영어 책 20분 읽기', 'Read in English for 20 minutes', '모르는 단어는 표시만 하고 넘어갑니다.', 'Mark unknown words and keep going.')
+        m('07:00', 'water', 30, 60, 1, '물 500ml 마시기', 'Drink 500 ml of water', '일어나자마자 한 컵부터 마셔요.', 'Start with one glass right after waking.'),
+        m('08:00', 'pulse', 50, 120, 0, '아침 운동 15분', '15-minute morning workout', '가볍게 땀이 날 정도면 충분해요.', 'A light sweat is enough.'),
+        m('09:00', 'headphones', 40, 120, 1, '영어 듣기 10분', '10 minutes of English listening', '자막 없이 한 번, 자막과 함께 한 번 들어요.', 'Once without subtitles, once with.'),
+        m('12:30', 'stretch', 50, 180, 0, '스트레칭 3분', '3-minute stretch', '목과 어깨를 천천히 풀어요.', 'Loosen your neck and shoulders slowly.'),
+        m('14:00', 'speech', 50, 120, 1, '따라 말하기 5분', '5 minutes of shadowing', '들리는 대로 소리 내어 따라 해요.', 'Repeat aloud exactly what you hear.'),
+        m('16:00', 'pencil', 50, 120, 0, '단어 20개 외우기', 'Memorize 20 words', '문장과 함께 외우면 오래 남아요.', 'Words stick better inside a sentence.'),
+        m('20:00', 'book', 60, 180, 1, '영어 책 20분 읽기', 'Read in English for 20 minutes', '모르는 단어는 표시만 하고 넘어가요.', 'Mark unknown words and keep going.')
       ]
     },
     jensen: {
       kind: 'person', group: 'person', person: 'jensen', icon: 'bolt', wake: '05:00', days: 90,
       name: T('젠슨 황의 하루', "Jensen Huang's day"),
       goal: T('주 7일 실행 습관 만들기', 'Build a seven-day habit of doing'),
-      line: T('눈을 뜬 순간부터 잠들 때까지, 주 7일 일한다고 말해 온 사람의 하루입니다.', 'The day of someone who says he works from waking to sleeping, seven days a week.'),
+      line: T('일어나서 잘 때까지 주 7일 일한다고 말하는 사람의 하루예요.', 'The day of someone who says he works from waking to sleeping, seven days a week.'),
       missions: [
-        m('05:00', 'book', 20, 180, 1, '일어나서 30분 읽기', 'Wake up and read for 30 minutes', '침대에서 조용히 하루를 준비합니다.', 'Prepare for the day quietly in bed.'),
-        m('06:00', 'target', 20, 120, 1, '오늘 가장 중요한 일 한 가지 정하기', "Pick today's single most important task", '하나만 고릅니다. 나머지는 그다음입니다.', 'Choose one. Everything else comes after.'),
-        m('06:30', 'pulse', 50, 180, 0, '아침 운동 30분', '30-minute morning workout', '달리기나 근력 운동, 무엇이든 좋습니다.', 'Running or weights, either works.'),
-        m('08:00', 'mail', 30, 120, 0, '받은 메일에 짧게 바로 답하기', 'Answer email briefly and at once', '길게 쓰지 않습니다. 직접 답합니다.', 'Keep it short. Reply yourself.'),
-        m('09:00', 'code', 50, 180, 1, '가장 어려운 일부터 하기', 'Do the hardest work first', '오늘 정한 한 가지에 깊이 집중합니다.', "Go deep on the one task you picked."),
-        m('14:00', 'people', 20, 120, 0, '팀에 직접 묻고 그 자리에서 정하기', 'Ask the team directly and decide on the spot', '보고를 기다리지 않고 바로 묻습니다.', "Don't wait for a report. Ask now."),
-        m('18:00', 'decide', 20, 120, 1, '미뤄 둔 결정 정리하기', 'Clear postponed decisions', '오늘 안에 끝낼 결정을 끝냅니다.', "Close the decisions that can close today."),
-        m('21:00', 'film', 50, 180, 0, '영화 한 편으로 쉬기', 'Rest with a film', '쉬는 시간도 일정에 넣습니다.', 'Rest belongs on the schedule too.')
+        m('05:00', 'book', 20, 180, 1, '일어나서 30분 읽기', 'Wake up and read for 30 minutes', '침대에서 조용히 하루를 준비해요.', 'Prepare for the day quietly in bed.'),
+        m('06:00', 'target', 20, 120, 1, '오늘 가장 중요한 일 한 가지 정하기', "Pick today's single most important task", '하나만 골라요. 나머지는 그다음에 해요.', 'Choose one. Everything else comes after.'),
+        m('06:30', 'pulse', 50, 180, 0, '아침 운동 30분', '30-minute morning workout', '달리기나 근력 운동, 무엇이든 좋아요.', 'Running or weights, either works.'),
+        m('08:00', 'mail', 30, 120, 0, '받은 메일에 짧게 바로 답하기', 'Answer email briefly and at once', '길게 쓰지 않아요. 직접 답해요.', 'Keep it short. Reply yourself.'),
+        m('09:00', 'code', 50, 180, 1, '가장 어려운 일부터 하기', 'Do the hardest work first', '오늘 정한 한 가지에 깊이 집중해요.', "Go deep on the one task you picked."),
+        m('14:00', 'people', 20, 120, 0, '팀에 직접 묻고 그 자리에서 정하기', 'Ask the team directly and decide on the spot', '보고를 기다리지 않고 바로 물어봐요.', "Don't wait for a report. Ask now."),
+        m('18:00', 'decide', 20, 120, 1, '미뤄 둔 결정 정리하기', 'Clear postponed decisions', '오늘 안에 끝낼 결정을 끝내요.', "Close the decisions that can close today."),
+        m('21:00', 'film', 50, 180, 0, '영화 한 편으로 쉬기', 'Rest with a film', '쉬는 것도 일정이에요.', 'Rest belongs on the schedule too.')
       ]
     },
     musk: {
       kind: 'person', group: 'person', person: 'musk', icon: 'bolt', wake: '07:00', days: 60,
       name: T('일론 머스크의 하루', "Elon Musk's day"),
       goal: T('5분 단위로 하루 쓰기', 'Run the day in five-minute blocks'),
-      line: T('하루를 5분 단위로 나누고, 가장 어려운 기술 문제에 시간을 먼저 씁니다.', 'He splits the day into five-minute blocks and spends them on the hardest engineering problem first.'),
+      line: T('하루를 5분 단위로 쪼개고, 제일 어려운 기술 문제부터 붙잡아요.', 'He splits the day into five-minute blocks and spends them on the hardest engineering problem first.'),
       missions: [
-        m('07:00', 'mail', 30, 120, 1, '급한 메일부터 확인하기', 'Check urgent email first', '가장 급한 문제 하나를 먼저 찾습니다.', 'Find the single most urgent problem.'),
-        m('07:30', 'clock', 40, 120, 1, '하루를 5분 단위로 나누기', 'Split the day into 5-minute blocks', '빈칸 없이 채워 봅니다.', 'Fill it in without gaps.'),
-        m('09:00', 'code', 60, 180, 1, '가장 어려운 기술 문제 풀기', 'Work on the hardest engineering problem', '방해받지 않는 시간을 먼저 확보합니다.', 'Protect uninterrupted time first.'),
-        m('13:00', 'place', 40, 120, 0, '현장에서 직접 확인하기', 'Check it yourself on site', '보고서보다 눈으로 보는 것이 빠릅니다.', 'Seeing it beats reading about it.'),
-        m('16:00', 'decide', 40, 120, 0, '문제를 기본 원리로 쪼개 보기', 'Break a problem down to first principles', '당연하다고 여긴 것부터 다시 묻습니다.', 'Question what you assumed was given.'),
-        m('21:00', 'book', 40, 180, 1, '책 읽기', 'Read a book', '하루를 읽는 시간으로 닫습니다.', 'Close the day with reading.')
+        m('07:00', 'mail', 30, 120, 1, '급한 메일부터 확인하기', 'Check urgent email first', '가장 급한 문제 하나를 먼저 찾아요.', 'Find the single most urgent problem.'),
+        m('07:30', 'clock', 40, 120, 1, '하루를 5분 단위로 나누기', 'Split the day into 5-minute blocks', '빈칸 없이 채워봐요.', 'Fill it in without gaps.'),
+        m('09:00', 'code', 60, 180, 1, '가장 어려운 기술 문제 풀기', 'Work on the hardest engineering problem', '방해받지 않는 시간을 먼저 확보해요.', 'Protect uninterrupted time first.'),
+        m('13:00', 'place', 40, 120, 0, '현장에서 직접 확인하기', 'Check it yourself on site', '보고서보다 직접 보는 게 빨라요.', 'Seeing it beats reading about it.'),
+        m('16:00', 'decide', 40, 120, 0, '문제를 기본 원리로 쪼개 보기', 'Break a problem down to first principles', '당연하다고 여긴 것부터 다시 물어봐요.', 'Question what you assumed was given.'),
+        m('21:00', 'book', 40, 180, 1, '책 읽기', 'Read a book', '하루를 읽는 시간으로 마무리해요.', 'Close the day with reading.')
       ]
     },
     cook: {
       kind: 'person', group: 'person', person: 'cook', icon: 'sun', wake: '04:00', days: 60,
       name: T('팀 쿡의 하루', "Tim Cook's day"),
       goal: T('남보다 먼저 하루 시작하기', 'Start the day before everyone else'),
-      line: T('새벽 4시쯤 일어나 고객이 보낸 메일부터 읽는 것으로 알려져 있습니다.', 'He is known for waking around 4 a.m. and reading customer email first.'),
+      line: T('새벽 4시쯤 일어나서 고객 메일부터 읽는다고 해요.', 'He is known for waking around 4 a.m. and reading customer email first.'),
       missions: [
-        m('04:00', 'mail', 40, 120, 1, '일어나서 고객 메일 읽기', 'Wake up and read customer email', '쓰는 사람의 목소리를 먼저 듣습니다.', 'Hear from the people who use it first.'),
-        m('05:00', 'dumbbell', 60, 180, 1, '운동 1시간', 'One-hour workout', '체육관에서 하루의 힘을 만듭니다.', 'Build the day\'s energy at the gym.'),
-        m('06:30', 'target', 30, 120, 0, '오늘 할 일 세 가지 정하기', "Set today's three tasks", '세 가지를 넘기지 않습니다.', 'No more than three.'),
-        m('10:00', 'people', 30, 120, 0, '현장 사람 이야기 듣기', 'Listen to people on the ground', '묻고, 끝까지 듣습니다.', 'Ask, then listen to the end.'),
-        m('15:00', 'list', 30, 120, 1, '내일 할 일 미리 적어 두기', "Write tomorrow's tasks in advance", '내일 아침의 고민을 오늘 끝냅니다.', "Finish tomorrow morning's thinking today."),
-        m('21:00', 'moon', 40, 120, 1, '일찍 잠자리에 들기', 'Go to bed early', '일찍 일어나려면 일찍 눕습니다.', 'Early mornings start the night before.')
+        m('04:00', 'mail', 40, 120, 1, '일어나서 고객 메일 읽기', 'Wake up and read customer email', '실제로 쓰는 사람 얘기부터 들어요.', 'Hear from the people who use it first.'),
+        m('05:00', 'dumbbell', 60, 180, 1, '운동 1시간', 'One-hour workout', '하루 쓸 체력을 미리 채워요.', 'Build the day\'s energy at the gym.'),
+        m('06:30', 'target', 30, 120, 0, '오늘 할 일 세 가지 정하기', "Set today's three tasks", '세 가지를 넘기지 않아요.', 'No more than three.'),
+        m('10:00', 'people', 30, 120, 0, '현장 사람 이야기 듣기', 'Listen to people on the ground', '묻고, 끝까지 들어요.', 'Ask, then listen to the end.'),
+        m('15:00', 'list', 30, 120, 1, '내일 할 일 미리 적어 두기', "Write tomorrow's tasks in advance", '내일 아침에 고민할 걸 오늘 끝내요.', "Finish tomorrow morning's thinking today."),
+        m('21:00', 'moon', 40, 120, 1, '일찍 잠자리에 들기', 'Go to bed early', '일찍 일어나려면 일찍 누워요.', 'Early mornings start the night before.')
       ]
     },
     altman: {
       kind: 'person', group: 'person', person: 'altman', icon: 'list', wake: '07:30', days: 60,
       name: T('샘 올트먼의 하루', "Sam Altman's day"),
       goal: T('오전을 가장 중요한 일에 쓰기', 'Give mornings to the most important work'),
-      line: T('자신의 글에서 오전에는 회의를 잡지 않고, 할 일을 종이에 적는다고 밝혔습니다.', 'In his own writing he says he keeps mornings free of meetings and writes his lists on paper.'),
+      line: T('오전에는 회의를 안 잡고, 할 일은 종이에 적는다고 직접 쓴 적이 있어요.', 'In his own writing he says he keeps mornings free of meetings and writes his lists on paper.'),
       missions: [
-        m('07:30', 'coffee', 20, 60, 0, '에스프레소 한 잔으로 시작하기', 'Start with one espresso', '일어나자마자 한 잔, 그걸로 시작합니다.', 'One cup right after waking.'),
-        m('08:00', 'pencil', 30, 120, 1, '종이에 오늘 할 일 적기', "Write today's list on paper", '적고, 끝내면 줄을 긋습니다.', 'Write it down, cross it off when done.'),
-        m('08:30', 'code', 60, 180, 1, '회의 없이 가장 중요한 일 하기', 'Do the most important work, no meetings', '오전 몇 시간은 누구에게도 내주지 않습니다.', 'Give the first hours to no one.'),
-        m('13:00', 'people', 30, 120, 0, '회의는 20분 안에 끝내기', 'Keep meetings under 20 minutes', '안건을 먼저 정하고 들어갑니다.', 'Set the agenda before you walk in.'),
-        m('17:00', 'dumbbell', 50, 180, 0, '근력 운동하기', 'Lift weights', '일주일에 세 번이면 됩니다.', 'Three times a week is enough.'),
-        m('22:30', 'moon', 40, 120, 1, '서늘하고 어두운 방에서 자기', 'Sleep in a cool, dark room', '잠을 줄여서 얻는 것은 없습니다.', 'Nothing is gained by cutting sleep.')
+        m('07:30', 'coffee', 20, 60, 0, '에스프레소 한 잔으로 시작하기', 'Start with one espresso', '일어나자마자 한 잔, 그걸로 시작해요.', 'One cup right after waking.'),
+        m('08:00', 'pencil', 30, 120, 1, '종이에 오늘 할 일 적기', "Write today's list on paper", '적고, 끝내면 줄을 그어요.', 'Write it down, cross it off when done.'),
+        m('08:30', 'code', 60, 180, 1, '회의 없이 가장 중요한 일 하기', 'Do the most important work, no meetings', '오전 몇 시간은 누구에게도 내주지 않아요.', 'Give the first hours to no one.'),
+        m('13:00', 'people', 30, 120, 0, '회의는 20분 안에 끝내기', 'Keep meetings under 20 minutes', '안건을 먼저 정하고 들어가요.', 'Set the agenda before you walk in.'),
+        m('17:00', 'dumbbell', 50, 180, 0, '근력 운동하기', 'Lift weights', '일주일에 세 번이면 돼요.', 'Three times a week is enough.'),
+        m('22:30', 'moon', 40, 120, 1, '서늘하고 어두운 방에서 자기', 'Sleep in a cool, dark room', '잠 줄여서 좋을 건 없어요.', 'Nothing is gained by cutting sleep.')
       ]
     },
     developer: {
       kind: 'theme', group: 'work', icon: 'code', wake: '08:00', days: 60,
       name: T('개발자', 'Developer'),
       goal: T('사이드 프로젝트 출시하기', 'Ship a side project'),
-      line: T('집중 작업, 코드 리뷰, 공부를 하루에 한 번씩 꼭 넣습니다.', 'Deep work, code review and study, once each, every day.'),
+      line: T('집중 작업, 코드 리뷰, 공부를 매일 한 번씩 해요.', 'Deep work, code review and study, once each, every day.'),
       missions: [
-        m('08:00', 'list', 20, 60, 1, '어제 남긴 메모 읽기', "Read yesterday's notes", '어디까지 했는지 5분 안에 떠올립니다.', 'Recall where you stopped within five minutes.'),
-        m('09:00', 'code', 60, 180, 1, '알림 끄고 90분 집중 작업', '90 minutes of focus, notifications off', '메신저와 메일을 모두 닫습니다.', 'Close chat and mail entirely.'),
-        m('11:00', 'people', 30, 120, 0, '코드 리뷰 2건 하기', 'Review two pull requests', '고칠 점과 함께 좋은 점도 적습니다.', 'Note what is good as well as what to fix.'),
-        m('14:00', 'book', 30, 120, 0, '기술 문서 20분 읽기', 'Read technical docs for 20 minutes', '쓰고 있는 도구의 공식 문서부터 읽습니다.', 'Start with the official docs of the tools you use.'),
-        m('16:00', 'branch', 50, 180, 1, '사이드 프로젝트에 커밋 1개', 'One commit to your side project', '작아도 매일 하나를 남깁니다.', 'Small is fine. One every day.'),
-        m('21:00', 'pencil', 20, 60, 0, '오늘 배운 것 세 줄 적기', 'Write three lines on what you learned', '내일의 내가 읽을 메모입니다.', 'A note for tomorrow\'s you.')
+        m('08:00', 'list', 20, 60, 1, '어제 남긴 메모 읽기', "Read yesterday's notes", '어디까지 했는지 5분 안에 떠올려요.', 'Recall where you stopped within five minutes.'),
+        m('09:00', 'code', 60, 180, 1, '알림 끄고 90분 집중 작업', '90 minutes of focus, notifications off', '메신저와 메일을 모두 마무리해요.', 'Close chat and mail entirely.'),
+        m('11:00', 'people', 30, 120, 0, '코드 리뷰 2건 하기', 'Review two pull requests', '고칠 점과 함께 좋은 점도 적어요.', 'Note what is good as well as what to fix.'),
+        m('14:00', 'book', 30, 120, 0, '기술 문서 20분 읽기', 'Read technical docs for 20 minutes', '쓰고 있는 도구의 공식 문서부터 읽어요.', 'Start with the official docs of the tools you use.'),
+        m('16:00', 'branch', 50, 180, 1, '사이드 프로젝트에 커밋 1개', 'One commit to your side project', '작아도 매일 하나를 남겨요.', 'Small is fine. One every day.'),
+        m('21:00', 'pencil', 20, 60, 0, '오늘 배운 것 세 줄 적기', 'Write three lines on what you learned', '내일의 내가 읽을 거예요.', 'A note for tomorrow\'s you.')
       ]
     },
     founder: {
       kind: 'theme', group: 'work', icon: 'target', wake: '06:30', days: 90,
       name: T('창업가', 'Founder'),
       goal: T('첫 매출 100만 원 만들기', 'Reach the first ₩1,000,000 in sales'),
-      line: T('숫자를 확인하고, 고객과 이야기하고, 가장 중요한 일을 먼저 합니다.', 'Check the numbers, talk to customers, do the most important thing first.'),
+      line: T('숫자 보고, 고객이랑 통화하고, 제일 중요한 일부터 해요.', 'Check the numbers, talk to customers, do the most important thing first.'),
       missions: [
-        m('06:30', 'news', 20, 60, 1, '어제 숫자 확인하기', "Check yesterday's numbers", '매출, 방문, 문의 세 가지만 봅니다.', 'Just three: sales, visits, inquiries.'),
-        m('08:00', 'speech', 50, 180, 1, '고객 한 명과 통화하기', 'Call one customer', '왜 샀는지, 왜 안 샀는지 묻습니다.', 'Ask why they bought, or why not.'),
-        m('10:00', 'code', 60, 180, 1, '가장 중요한 일 90분', '90 minutes on the most important task', '급한 일이 아니라 중요한 일을 합니다.', 'Important, not merely urgent.'),
-        m('15:00', 'people', 40, 120, 0, '새로운 사람 한 명에게 연락하기', 'Reach out to one new person', '소개를 부탁하는 것도 좋습니다.', 'Asking for an introduction counts.'),
-        m('18:00', 'list', 30, 120, 0, '이번 주 지표 정리하기', "Tidy this week's metrics", '지난주와 나란히 놓고 봅니다.', 'Put it next to last week.'),
-        m('22:00', 'pencil', 20, 60, 1, '내일 할 일 세 가지 적기', "Write tomorrow's three tasks", '세 가지가 넘으면 줄입니다.', 'If there are more than three, cut.')
+        m('06:30', 'news', 20, 60, 1, '어제 숫자 확인하기', "Check yesterday's numbers", '매출, 방문, 문의 세 가지만 봐요.', 'Just three: sales, visits, inquiries.'),
+        m('08:00', 'speech', 50, 180, 1, '고객 한 명과 통화하기', 'Call one customer', '왜 샀는지, 왜 안 샀는지 물어봐요.', 'Ask why they bought, or why not.'),
+        m('10:00', 'code', 60, 180, 1, '가장 중요한 일 90분', '90 minutes on the most important task', '급한 일 말고 중요한 일을 해요.', 'Important, not merely urgent.'),
+        m('15:00', 'people', 40, 120, 0, '새로운 사람 한 명에게 연락하기', 'Reach out to one new person', '소개를 부탁하는 것도 좋아요.', 'Asking for an introduction counts.'),
+        m('18:00', 'list', 30, 120, 0, '이번 주 지표 정리하기', "Tidy this week's metrics", '지난주와 나란히 놓고 봐요.', 'Put it next to last week.'),
+        m('22:00', 'pencil', 20, 60, 1, '내일 할 일 세 가지 적기', "Write tomorrow's three tasks", '세 가지가 넘으면 줄여요.', 'If there are more than three, cut.')
       ]
     },
     fitness: {
       kind: 'theme', group: 'health', icon: 'dumbbell', wake: '06:30', days: 60,
       name: T('체력 기르기', 'Build stamina'),
       goal: T('쉬지 않고 5km 달리기', 'Run 5 km without stopping'),
-      line: T('달리기와 근력 운동, 그리고 먹는 것을 하루 일정에 넣습니다.', 'Running, strength work and eating well, all on the schedule.'),
+      line: T('달리기, 근력 운동, 식단을 하루 일정에 넣었어요.', 'Running, strength work and eating well, all on the schedule.'),
       missions: [
-        m('06:30', 'water', 20, 60, 1, '물 한 잔 마시기', 'Drink a glass of water', '운동 전에 먼저 마십니다.', 'Before you exercise.'),
-        m('07:00', 'pulse', 60, 180, 1, '아침 달리기 20분', '20-minute morning run', '옆 사람과 말할 수 있는 속도로 뜁니다.', 'At a pace you could talk at.'),
-        m('08:00', 'coffee', 30, 120, 0, '단백질 챙긴 아침 먹기', 'Eat a breakfast with protein', '달걀 두 개면 충분합니다.', 'Two eggs will do.'),
-        m('13:00', 'place', 30, 120, 0, '점심 뒤 10분 걷기', '10-minute walk after lunch', '계단으로 돌아오면 더 좋습니다.', 'Take the stairs back if you can.'),
-        m('19:00', 'dumbbell', 60, 180, 1, '근력 운동 30분', '30 minutes of strength training', '하체, 등, 가슴 중 하나만 고릅니다.', 'Pick one: legs, back or chest.'),
-        m('22:00', 'stretch', 30, 120, 0, '스트레칭 10분', '10-minute stretch', '오늘 쓴 근육을 천천히 풉니다.', 'Slowly release what you worked today.')
+        m('06:30', 'water', 20, 60, 1, '물 한 잔 마시기', 'Drink a glass of water', '운동 전에 먼저 마셔요.', 'Before you exercise.'),
+        m('07:00', 'pulse', 60, 180, 1, '아침 달리기 20분', '20-minute morning run', '옆 사람과 말할 수 있는 속도로 뛰어요.', 'At a pace you could talk at.'),
+        m('08:00', 'coffee', 30, 120, 0, '단백질 챙긴 아침 먹기', 'Eat a breakfast with protein', '달걀 두 개면 충분해요.', 'Two eggs will do.'),
+        m('13:00', 'place', 30, 120, 0, '점심 뒤 10분 걷기', '10-minute walk after lunch', '계단으로 돌아오면 더 좋아요.', 'Take the stairs back if you can.'),
+        m('19:00', 'dumbbell', 60, 180, 1, '근력 운동 30분', '30 minutes of strength training', '하체, 등, 가슴 중 하나만 골라요.', 'Pick one: legs, back or chest.'),
+        m('22:00', 'stretch', 30, 120, 0, '스트레칭 10분', '10-minute stretch', '오늘 쓴 근육을 천천히 풀어요.', 'Slowly release what you worked today.')
       ]
     },
     sleep: {
       kind: 'theme', group: 'health', icon: 'moon', wake: '07:00', days: 30,
       name: T('수면 개선', 'Better sleep'),
       goal: T('매일 같은 시간에 자고 일어나기', 'Sleep and wake at the same time daily'),
-      line: T('아침 햇빛부터 밤에 불을 끄는 시각까지, 잠을 위한 하루입니다.', 'A day arranged around sleep, from morning light to lights out.'),
+      line: T('아침 햇빛 쬐기부터 불 끄는 시간까지 잠에 맞춘 하루예요.', 'A day arranged around sleep, from morning light to lights out.'),
       missions: [
-        m('07:00', 'clock', 30, 60, 1, '같은 시간에 일어나기', 'Get up at the same time', '주말에도 한 시간 넘게 늦추지 않습니다.', 'No more than an hour later, even on weekends.'),
-        m('07:30', 'sun', 40, 120, 1, '아침 햇빛 10분 쬐기', '10 minutes of morning light', '창가도 좋고, 밖이면 더 좋습니다.', 'By a window is fine, outdoors is better.'),
-        m('14:00', 'coffee', 30, 60, 1, '카페인 끊기', 'Stop caffeine', '오후 2시 뒤로는 마시지 않습니다.', 'None after 2 p.m.'),
-        m('19:30', 'place', 30, 120, 0, '저녁에 가볍게 걷기', 'Take a light evening walk', '숨이 차지 않을 만큼만 걷습니다.', 'Easy enough to breathe normally.'),
-        m('21:30', 'phoneOff', 50, 120, 1, '화면 끄기', 'Turn screens off', '휴대폰은 침대에서 먼 곳에 둡니다.', 'Leave the phone far from the bed.'),
-        m('22:30', 'moon', 40, 120, 1, '불 끄고 눕기', 'Lights out', '방은 서늘하고 어둡게 합니다.', 'Keep the room cool and dark.')
+        m('07:00', 'clock', 30, 60, 1, '같은 시간에 일어나기', 'Get up at the same time', '주말에도 한 시간 넘게 늦추지 않아요.', 'No more than an hour later, even on weekends.'),
+        m('07:30', 'sun', 40, 120, 1, '아침 햇빛 10분 쬐기', '10 minutes of morning light', '창가도 좋고, 밖이면 더 좋아요.', 'By a window is fine, outdoors is better.'),
+        m('14:00', 'coffee', 30, 60, 1, '카페인 끊기', 'Stop caffeine', '오후 2시 뒤로는 마시지 않아요.', 'None after 2 p.m.'),
+        m('19:30', 'place', 30, 120, 0, '저녁에 가볍게 걷기', 'Take a light evening walk', '숨이 차지 않을 만큼만 걸어요.', 'Easy enough to breathe normally.'),
+        m('21:30', 'phoneOff', 50, 120, 1, '화면 끄기', 'Turn screens off', '휴대폰은 침대에서 먼 곳에 둬요.', 'Leave the phone far from the bed.'),
+        m('22:30', 'moon', 40, 120, 1, '불 끄고 눕기', 'Lights out', '방은 서늘하고 어둡게 해요.', 'Keep the room cool and dark.')
       ]
     },
     focus: {
       kind: 'theme', group: 'growth', icon: 'target', wake: '07:30', days: 30,
       name: T('집중력 기르기', 'Sharper focus'),
       goal: T('한 가지 일에 50분 집중하기', 'Stay on one task for 50 minutes'),
-      line: T('휴대폰을 멀리 두고, 한 번에 한 가지 일만 하는 연습입니다.', 'Practice keeping the phone away and doing one thing at a time.'),
+      line: T('휴대폰을 멀리 두고 한 번에 한 가지만 하는 연습이에요.', 'Practice keeping the phone away and doing one thing at a time.'),
       missions: [
-        m('07:30', 'phoneOff', 40, 120, 1, '휴대폰 없이 30분 보내기', '30 minutes without your phone', '일어나서 바로 화면을 보지 않습니다.', "Don't look at a screen right after waking."),
-        m('09:00', 'target', 50, 180, 1, '가장 중요한 일 25분 집중', '25 focused minutes on the top task', '타이머를 켜고 다른 창은 닫습니다.', 'Start a timer and close other windows.'),
-        m('11:30', 'mail', 30, 120, 0, '알림은 모아서 한 번에 확인', 'Check notifications in one batch', '정해 둔 시간에만 봅니다.', 'Only at the time you set.'),
-        m('13:00', 'place', 30, 120, 0, '점심 뒤 10분 걷기', '10-minute walk after lunch', '이어폰 없이 걷습니다.', 'Without earphones.'),
-        m('15:00', 'code', 60, 180, 1, '한 가지 일 50분 하기', '50 minutes on a single task', '중간에 딴생각이 나면 종이에 적어 둡니다.', 'If your mind wanders, park it on paper.'),
-        m('21:00', 'book', 40, 180, 0, 'SNS 대신 20분 읽기', 'Read for 20 minutes instead of scrolling', '종이책이면 더 좋습니다.', 'A paper book is better.')
+        m('07:30', 'phoneOff', 40, 120, 1, '휴대폰 없이 30분 보내기', '30 minutes without your phone', '일어나서 바로 화면을 보지 않아요.', "Don't look at a screen right after waking."),
+        m('09:00', 'target', 50, 180, 1, '가장 중요한 일 25분 집중', '25 focused minutes on the top task', '타이머를 켜고 다른 창은 마무리해요.', 'Start a timer and close other windows.'),
+        m('11:30', 'mail', 30, 120, 0, '알림은 모아서 한 번에 확인', 'Check notifications in one batch', '정해 둔 시간에만 봐요.', 'Only at the time you set.'),
+        m('13:00', 'place', 30, 120, 0, '점심 뒤 10분 걷기', '10-minute walk after lunch', '이어폰 없이 걸어요.', 'Without earphones.'),
+        m('15:00', 'code', 60, 180, 1, '한 가지 일 50분 하기', '50 minutes on a single task', '중간에 딴생각이 나면 종이에 적어 둬요.', 'If your mind wanders, park it on paper.'),
+        m('21:00', 'book', 40, 180, 0, 'SNS 대신 20분 읽기', 'Read for 20 minutes instead of scrolling', '종이책이면 더 좋아요.', 'A paper book is better.')
       ]
     }
   };
@@ -194,10 +194,10 @@
   ];
 
   window.GROUPS = [
-    { id: 'person', icon: 'person', name: T('닮고 싶은 사람', 'Someone to follow'), desc: T('그 사람의 하루를 따라 해 봅니다', "Try that person's day") },
-    { id: 'work', icon: 'code', name: T('일', 'Work'), desc: T('직업에 맞춘 하루', 'A day shaped by your job') },
-    { id: 'health', icon: 'pulse', name: T('건강', 'Health'), desc: T('몸과 잠을 먼저 챙깁니다', 'Body and sleep first') },
-    { id: 'growth', icon: 'book', name: T('성장', 'Growth'), desc: T('배우고 집중하는 습관', 'Habits for learning and focus') }
+    { id: 'person', icon: 'person', name: T('닮고 싶은 사람', 'Someone to follow'), desc: T('그 사람 하루를 따라 해봐요', "Try that person's day") },
+    { id: 'work', icon: 'code', name: T('일', 'Work'), desc: T('하는 일에 맞춘 하루', 'A day shaped by your job') },
+    { id: 'health', icon: 'pulse', name: T('건강', 'Health'), desc: T('몸이랑 잠부터 챙겨요', 'Body and sleep first') },
+    { id: 'growth', icon: 'book', name: T('성장', 'Growth'), desc: T('공부하고 집중하는 습관', 'Habits for learning and focus') }
   ];
 
   window.RANK = [
