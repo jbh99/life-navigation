@@ -604,7 +604,7 @@
     S.cam.phase = 'checking'; S.cam.shot = shot; renderCam();
     var ctl = window.AbortController ? new AbortController() : null;
     camReq = ctl;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 50000);
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 62000);
     var fail = function (key) { if (!S.cam || camReq !== ctl) return; camReq = null; S.cam.phase = 'error'; S.cam.err = key; renderCam(); };
     fetch(VERIFY_URL, {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctl ? ctl.signal : undefined,

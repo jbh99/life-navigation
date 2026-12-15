@@ -11,6 +11,12 @@ import { z } from 'zod';
 
 const MODEL = 'claude-opus-5-5';
 
+/* 판독 강도. 높을수록 더 오래 생각하고 비용도 더 든다.
+   기본은 high. Netlify 환경 변수 VERIFY_EFFORT 에 xhigh(extra)나 medium, low 를 넣으면 바뀐다(다시 배포해야 반영). */
+const EFFORTS = ['low', 'medium', 'high', 'xhigh'];
+const DEFAULT_EFFORT = 'high';
+const PROD_HOST = 'lifenavigation.netlify.app';
+
 /* 사진을 보낼 수 있는 화면: 웹 사이트, 안드로이드 앱, 내 컴퓨터에서 시험할 때 */
 const ALLOWED = [
   /^https:\/\/lifenavigation\.netlify\.app$/,
@@ -83,16 +89,23 @@ export default async (req) => {
 
   if (!process.env.ANTHROPIC_API_KEY) return reply(503, { error: 'no_key' }, origin);
 
-  const client = new Anthropic({ timeout: 40000, maxRetries: 1 });
+  /* 시험 배포 주소나 내 컴퓨터에서는 요청마다 강도를 바꿔 보고 토큰 사용량도 돌려받는다.
+     운영 주소에서는 서버 설정만 따르고 사용량은 돌려주지 않는다. */
+  const testing = new URL(req.url).hostname !== PROD_HOST;
+  let effort = EFFORTS.includes(process.env.VERIFY_EFFORT) ? process.env.VERIFY_EFFORT : DEFAULT_EFFORT;
+  if (testing && EFFORTS.includes(body.effort)) effort = body.effort;
+
+  /* Netlify 함수는 60초 안에 끝나야 한다. 한 번 다시 시도해도 그 안에 들어오게 잡는다. */
+  const client = new Anthropic({ timeout: 28000, maxRetries: 1 });
 
   try {
     const res = await client.beta.messages.parse({
       model: MODEL,
-      max_tokens: 4096,
+      max_tokens: 16000,
       /* Opus 5.5가 안전 장치 때문에 답을 거절하면 Anthropic이 정한 다른 Claude 모델이 같은 요청을 대신 처리한다. */
       betas: ['server-side-fallback-2026-07-01'],
       fallbacks: 'default',
-      output_config: { effort: 'low', format: zodOutputFormat(Verdict) },
+      output_config: { effort, format: zodOutputFormat(Verdict) },
       system: SYSTEM,
       messages: [{
         role: 'user',
@@ -110,7 +123,9 @@ export default async (req) => {
       console.error('verify: answer did not match the schema, stop_reason =', res.stop_reason);
       return reply(502, { error: 'answer' }, origin);
     }
-    return reply(200, { verdict: out.data.verdict, reason: out.data.reason.slice(0, 120) }, origin);
+    const answer = { verdict: out.data.verdict, reason: out.data.reason.slice(0, 120) };
+    if (testing) Object.assign(answer, { effort, model: res.model, input_tokens: res.usage.input_tokens, output_tokens: res.usage.output_tokens });
+    return reply(200, answer, origin);
   } catch (err) {
     /* 자세한 내용은 Netlify 함수 기록에만 남기고, 화면에는 종류만 알려 준다. */
     if (err instanceof Anthropic.AuthenticationError || err instanceof Anthropic.PermissionDeniedError) {
