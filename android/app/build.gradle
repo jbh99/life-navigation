@@ -1,0 +1,72 @@
+apply plugin: 'com.android.application'
+
+// 서명 정보는 저장소에 올리지 않는 keystore.properties에서 읽는다. 없으면 서명 없이 빌드된다.
+def keyProps = new Properties()
+def keyFile = rootProject.file('keystore.properties')
+if (keyFile.exists()) {
+    keyFile.withInputStream { keyProps.load(it) }
+}
+
+android {
+    namespace = 'app.lifenavigation'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId 'app.lifenavigation'
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keyFile.exists()) {
+                storeFile file(keyProps['storeFile'])
+                storePassword keyProps['storePassword']
+                keyAlias keyProps['keyAlias']
+                keyPassword keyProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keyFile.exists()) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    // 웹 화면(../site)을 그대로 앱 안에 넣는다. 화면을 고치면 다시 빌드만 하면 된다.
+    sourceSets {
+        main {
+            assets.srcDirs = ['src/main/assets', layout.buildDirectory.dir('generated/webassets').get().asFile]
+        }
+    }
+}
+
+androidComponents {
+    beforeVariants(selector().all()) { variant ->
+        variant.enableAndroidTest = false
+        variant.enableUnitTest = false
+    }
+}
+
+tasks.register('copyWebAssets', Sync) {
+    from rootProject.file('../site')
+    exclude 'download/**'
+    into layout.buildDirectory.dir('generated/webassets/www')
+}
+preBuild.dependsOn copyWebAssets
